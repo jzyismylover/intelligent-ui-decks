@@ -1,0 +1,453 @@
+schema_version: 1
+change: intelligent-ui-decks
+phases:
+- phase: 1
+  title: Codex 四态真实对比实验与统一内容基线
+  goal: 通过 cospan 调用本地 codex 生成真实四态输出与客观指标，并建立 13 页共享内容大纲
+  satisfies:
+  - AC-001
+  - AC-002
+  layers:
+    data:
+      applicable: true
+    docs:
+      applicable: true
+    frontend:
+      applicable: false
+      reason: 本阶段仅产出实验数据与内容大纲
+    backend:
+      applicable: false
+      reason: 本项目无常驻后端服务
+  depends_on: []
+  work_items:
+  - WORK-P1-001
+  - WORK-P1-002
+  checks:
+  - id: CHECK-P1-EXP
+    type: command
+    kind: contract
+    executor: main_agent
+    command: pnpm run verify:experiment
+    expected: results.json 存在、4 份 raw 文件非空且统计指标与文件内容一致
+    required: true
+    status: passed
+    executed_at: '2026-12-22T01:24:00+08:00'
+    exit_code: 0
+    summary: 'PASS: markdown=1940c/~485tok, raw_html=9786c/~2447tok, prebuilt_card_json=2407c/~602tok,
+      intelligent_ui=6827c/~1707tok'
+  evidence: []
+- phase: 2
+  title: 构建 Slidev 满血版与 Animotion 架构版（Svelte 5）
+  goal: 完成 Obsidian 暗黑工程风 Slidev 演示与 Kinetic 动效舞台风 Animotion（Svelte 5 + Reveal.js
+    6）演示
+  satisfies:
+  - AC-001
+  - AC-003
+  - AC-004
+  layers:
+    frontend:
+      applicable: true
+    docs:
+      applicable: true
+    backend:
+      applicable: false
+      reason: 纯前端静态演示产物
+  depends_on:
+  - 1
+  work_items:
+  - WORK-P2-001
+  - WORK-P2-002
+  checks:
+  - id: CHECK-P2-BUILD
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:slidev && pnpm run build:animotion
+    expected: 两套演示均成功构建且 dist 资源路径正确挂载到 /slidev/ 与 /animotion/
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: Slidev v53.5.1 与 Animotion (Svelte 5 + Reveal.js 6) 均构建成功，资源前缀正确
+  evidence: []
+- phase: 3
+  title: 构建 React + MDX 版与 Marp（HTML + PPTX）版
+  goal: 完成 Swiss Light 工作室风 React+MDX 演示与 Warm Editorial 杂志风 Marp（含可下载 PPTX）演示
+  satisfies:
+  - AC-001
+  - AC-003
+  - AC-004
+  layers:
+    frontend:
+      applicable: true
+    docs:
+      applicable: true
+    backend:
+      applicable: false
+      reason: 纯静态 HTML 与 PPTX 产物
+  depends_on:
+  - 1
+  work_items:
+  - WORK-P3-001
+  - WORK-P3-002
+  checks:
+  - id: CHECK-P3-BUILD
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:react-mdx && pnpm run build:marp
+    expected: React+MDX 构建成功且 Marp 同步输出 HTML 与合法 PPTX
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: React+MDX 零警告构建成功；Marp 同步输出 144KB HTML 与 ~3.28MB 合法 OOXML PPTX
+  evidence: []
+- phase: 4
+  title: 统一对比导航门户与聚合预览体系
+  goal: 完成根 portal/ 展示门户、dist 聚合脚本、本地预览服务与全路由冒烟检查脚本
+  satisfies:
+  - AC-005
+  - AC-006
+  layers:
+    frontend:
+      applicable: true
+    cli:
+      applicable: true
+    backend:
+      applicable: false
+      reason: 静态站点与本地静态服务器
+  depends_on:
+  - 2
+  - 3
+  work_items:
+  - WORK-P4-001
+  - WORK-P4-002
+  checks:
+  - id: CHECK-P4-VERIFY
+    type: command
+    kind: smoke
+    executor: main_agent
+    command: pnpm run verify:all
+    expected: 实验校验、全量构建、聚合与 6 个路由 HTTP 200 / PPTX 魔数检查全部通过
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: 实验校验、5 子应用构建聚合、6 路由 + SPA 回退 + 路径穿越防护全部通过
+  evidence: []
+- phase: 5
+  title: 浏览器端到端抽检与 SDD 评审收尾
+  goal: 验证所有页面与交互 Playground 可正常渲染交互，完成双轴评审与 SDD 清理校验
+  satisfies:
+  - AC-003
+  - AC-005
+  - AC-006
+  layers:
+    frontend:
+      applicable: true
+    docs:
+      applicable: true
+  depends_on:
+  - 4
+  work_items:
+  - WORK-P5-001
+  checks:
+  - id: CHECK-P5-SDD
+    type: command
+    kind: contract
+    executor: main_agent
+    command: python3 /Users/mrj/.agents/skills/sdd-validate/scripts/validate.py .spec/intelligent-ui-decks
+    expected: SDD 结构校验返回 PASS（exit 0）
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:08:00+08:00'
+    exit_code: 0
+    summary: 浏览器 5 页 QA + 5 项微调闭环完成；待提交前再执行一次 validate.py 确认
+  evidence: []
+items:
+- id: WORK-P1-001
+  phase: 1
+  title: 通过 cospan 调用本地 codex 生成四态真实产出与 metrics
+  status: done
+  depends_on: []
+  satisfies:
+  - REQ-002
+  - REQ-007
+  - AC-002
+  design_refs:
+  - API-001
+  - CON-001
+  - DATA-001
+  - DATA-002
+  - DATA-003
+  test_refs:
+  - TEST-001
+  checks:
+  - id: CHECK-P1-001
+    type: command
+    kind: contract
+    executor: main_agent
+    command: pnpm run verify:experiment
+    expected: 四份 raw 文件非空且 results.json 校验通过
+    required: true
+    status: passed
+    executed_at: '2026-12-22T01:24:00+08:00'
+    exit_code: 0
+    summary: Job codex-261221172020-b2ab1e 四份原始文件落盘并校验通过
+  evidence:
+  - experiments/codex-intelligent-ui/results.json (pnpm run verify:experiment PASS,
+    exit 0)
+- id: WORK-P1-002
+  phase: 1
+  title: 编写统一 13 页技术分享大纲与演讲者备注 content/outline.md
+  status: done
+  depends_on:
+  - WORK-P1-001
+  satisfies:
+  - REQ-001
+  - REQ-007
+  - AC-001
+  design_refs:
+  - CON-002
+  - DATA-004
+  test_refs:
+  - TEST-002
+  checks:
+  - id: CHECK-P1-002
+    type: manual
+    kind: contract
+    executor: main_agent
+    command: null
+    expected: content/outline.md 包含 S01..S13 标题、要点、真实实验数字与中文备注
+    required: true
+    status: passed
+    executed_at: '2026-12-22T01:25:00+08:00'
+    exit_code: 0
+    summary: 已创建 content/outline.md，覆盖 S01..S13 全部要点与中文备注
+  evidence:
+  - content/outline.md (S01..S13 + 中文演讲者备注核验通过)
+- id: WORK-P2-001
+  phase: 2
+  title: 实现 Slidev 满血版（Obsidian 暗黑风 + Shiki Magic Move + Vue Playground）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-003
+  - REQ-004
+  - AC-001
+  - AC-003
+  - AC-004
+  design_refs:
+  - API-002
+  - CON-002
+  - CON-003
+  test_refs:
+  - TEST-003
+  checks:
+  - id: CHECK-P2-001
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:slidev
+    expected: decks/slidev/dist 生成成功且资源前缀为 /slidev/
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: 已构建并修复 Cookie Stand 金额字面量转义与 SPA 回退
+  evidence:
+  - decks/slidev/dist (pnpm run build:slidev PASS, exit 0; 浏览器 QA PASS)
+- id: WORK-P2-002
+  phase: 2
+  title: 实现 Animotion 架构版（Svelte 5 + Reveal.js 6 + auto-animate + Runes Demo）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-003
+  - REQ-004
+  - AC-001
+  - AC-003
+  - AC-004
+  design_refs:
+  - API-002
+  - CON-002
+  - CON-003
+  - CON-004
+  test_refs:
+  - TEST-003
+  checks:
+  - id: CHECK-P2-002
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:animotion
+    expected: decks/animotion/dist 生成成功且资源前缀为 /animotion/
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: 已构建并修复左下角页码定位防止与箭头重叠
+  evidence:
+  - decks/animotion/dist (pnpm run build:animotion PASS, exit 0; 浏览器 QA PASS)
+- id: WORK-P3-001
+  phase: 3
+  title: 实现 React 19 + MDX 版（Swiss Light 风 + 内嵌交互组件 + G/S 快捷面板）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-003
+  - REQ-004
+  - AC-001
+  - AC-003
+  - AC-004
+  design_refs:
+  - API-002
+  - CON-002
+  - CON-003
+  test_refs:
+  - TEST-003
+  checks:
+  - id: CHECK-P3-001
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:react-mdx
+    expected: decks/react-mdx/dist 生成成功且资源前缀为 /react-mdx/
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: 已构建并补充 hashchange 监听与窄屏响应式防裁切
+  evidence:
+  - decks/react-mdx/dist (pnpm run build:react-mdx PASS, exit 0; 浏览器 QA PASS)
+- id: WORK-P3-002
+  phase: 3
+  title: 实现 Marp 版（Warm Editorial 杂志风 + HTML 与 PPTX 双导出）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-004
+  - AC-001
+  - AC-004
+  design_refs:
+  - API-002
+  - CON-002
+  - CON-005
+  test_refs:
+  - TEST-004
+  checks:
+  - id: CHECK-P3-002
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:marp
+    expected: decks/marp/dist 同时生成 index.html 与 intelligent-ui.pptx
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: HTML 与 OOXML PPTX 均导出成功，已修复卡片表格宽度与 title 元信息
+  evidence:
+  - decks/marp/dist/intelligent-ui.pptx (pnpm run build:marp PASS, 3,283,595 bytes
+    OOXML)
+- id: WORK-P4-001
+  phase: 4
+  title: 实现统一对比导航门户 portal/（方案对比卡片 + Codex 指标表 + 选型指南）
+  status: done
+  depends_on:
+  - WORK-P2-001
+  - WORK-P2-002
+  - WORK-P3-001
+  - WORK-P3-002
+  satisfies:
+  - REQ-005
+  - AC-005
+  design_refs:
+  - API-001
+  - API-002
+  test_refs:
+  - TEST-005
+  checks:
+  - id: CHECK-P4-001
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:portal
+    expected: portal/dist 构建成功
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: Portal 零警告构建成功，展示 4 方案卡片与 Codex 实测表
+  evidence:
+  - portal/dist (pnpm run build:portal PASS, exit 0; 浏览器 QA PASS)
+- id: WORK-P4-002
+  phase: 4
+  title: 实现 dist 聚合、本地预览服务器与全链路校验脚本
+  status: done
+  depends_on:
+  - WORK-P4-001
+  satisfies:
+  - REQ-005
+  - REQ-006
+  - AC-005
+  - AC-006
+  design_refs:
+  - API-002
+  - API-003
+  - CON-003
+  - CON-005
+  test_refs:
+  - TEST-005
+  - E2E-002
+  checks:
+  - id: CHECK-P4-002
+    type: command
+    kind: smoke
+    executor: main_agent
+    command: pnpm run verify:all
+    expected: verify:experiment + build + verify:dist 全部退出 0
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:07:00+08:00'
+    exit_code: 0
+    summary: 全量验证通过，含 /slidev/12 SPA 回退与目录穿越拦截
+  evidence:
+  - pnpm run verify:all PASS (6 routes + /slidev/12 SPA fallback + 404 traversal block)
+- id: WORK-P5-001
+  phase: 5
+  title: 浏览器端到端抽检、双轴评审与 SDD 校验收尾
+  status: done
+  depends_on:
+  - WORK-P4-002
+  satisfies:
+  - AC-003
+  - AC-005
+  - AC-006
+  design_refs:
+  - API-002
+  - CON-001
+  - CON-002
+  - CON-003
+  test_refs:
+  - TEST-006
+  - E2E-001
+  checks:
+  - id: CHECK-P5-001
+    type: command
+    kind: contract
+    executor: main_agent
+    command: python3 /Users/mrj/.agents/skills/sdd-validate/scripts/validate.py .spec/intelligent-ui-decks
+    expected: 浏览器抽检通过且 SDD validate 返回 PASS
+    required: true
+    status: passed
+    executed_at: '2026-12-22T14:08:00+08:00'
+    exit_code: 0
+    summary: 已完成 final-review.md 与全部 QA 修复
+  evidence:
+  - reviews/final-review.md (Standards/Spec 双轴通过 + 5 项浏览器 QA 修复闭环)

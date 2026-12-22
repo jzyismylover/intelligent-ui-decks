@@ -1,0 +1,185 @@
+<style>
+  #weather-compare { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; color: #202124; line-height: 1.5; }
+  #weather-compare * { box-sizing: border-box; }
+  #weather-compare h2, #weather-compare h3 { margin: 0 0 12px; }
+  #weather-compare .muted { color: #62666c; font-size: 0.875rem; }
+  #weather-compare .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  #weather-compare button { border: 1px solid #c8cdd4; background: #f7f8fa; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; color: #202124; }
+  #weather-compare .summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  #weather-compare .metric { background: #f3f6fa; border-radius: 10px; padding: 16px; }
+  #weather-compare .metric strong { display: block; font-size: 1.8rem; color: #1d4ed8; }
+  #weather-compare .table-wrap { overflow-x: auto; }
+  #weather-compare table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: 0.875rem; }
+  #weather-compare caption { text-align: left; margin-bottom: 8px; color: #62666c; }
+  #weather-compare th, #weather-compare td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e5e9; }
+  #weather-compare thead { background: #f7f8fa; }
+  #weather-compare .condition { display: block; color: #62666c; font-size: 0.75rem; }
+  #weather-compare .delta { color: #9a3412; font-weight: 600; white-space: nowrap; }
+  #weather-compare .packing { border: 1px solid #dce0e5; border-radius: 12px; padding: 20px; margin-top: 24px; }
+  #weather-compare .duration { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+  #weather-compare input[type='range'] { flex: 1; min-width: 80px; accent-color: #2563eb; }
+  #weather-compare .checklist { list-style: none; margin: 16px 0; padding: 0; }
+  #weather-compare .checklist label { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #eef0f2; cursor: pointer; }
+  #weather-compare input[type='checkbox'] { width: 17px; height: 17px; accent-color: #2563eb; flex-shrink: 0; }
+  #weather-compare input[type='checkbox']:checked + span { text-decoration: line-through; color: #777; }
+  #weather-compare progress { width: 100%; height: 10px; accent-color: #2563eb; }
+  #weather-compare :focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+  @media (max-width: 540px) { #weather-compare .summary { gap: 8px; } #weather-compare .metric { padding: 12px; } #weather-compare .metric strong { font-size: 1.4rem; } #weather-compare .packing { padding: 14px; } }
+</style>
+
+<section id="weather-compare">
+  <header class="toolbar">
+    <h2>Tokyo vs. San Francisco</h2>
+    <button id="wc-unit" type="button" aria-label="Use Fahrenheit" aria-pressed="false">Switch to °F</button>
+  </header>
+  <p class="muted">Monday–Friday · Illustrative forecast data</p>
+
+  <section class="summary" aria-label="Average temperature differences" aria-live="polite">
+    <article class="metric">
+      <small>Average high difference</small>
+      <strong id="wc-high"></strong>
+      <small>Tokyo warmer</small>
+    </article>
+    <article class="metric">
+      <small>Average low difference</small>
+      <strong id="wc-low"></strong>
+      <small>Tokyo warmer</small>
+    </article>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <caption id="wc-caption">Daily forecast · High / low · Tokyo minus San Francisco</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Tokyo</th><th scope="col">San Francisco</th><th scope="col">High Δ</th><th scope="col">Low Δ</th></tr></thead>
+      <tbody id="wc-forecast"></tbody>
+    </table>
+  </div>
+  <p id="wc-insight"></p>
+
+  <section class="packing" aria-labelledby="wc-packing-title">
+    <h3 id="wc-packing-title">Your packing checklist</h3>
+    <p class="muted">For both cities, with your trip starting on Monday.</p>
+    <div class="duration">
+      <label for="wc-days">Trip duration</label>
+      <input id="wc-days" type="range" min="1" max="5" step="1" value="5">
+      <output id="wc-day-label" for="wc-days">5 days</output>
+    </div>
+    <p id="wc-packing-tip" class="muted" aria-live="polite"></p>
+    <p id="wc-progress-label" aria-live="polite"></p>
+    <progress id="wc-progress" aria-label="Packing progress" value="0" max="1"></progress>
+    <ul id="wc-checklist" class="checklist"></ul>
+  </section>
+</section>
+
+<script>
+(() => {
+  const forecast = [
+    { day: 'Mon', tokyo: { high: 18, low: 11, condition: 'Sunny' }, sf: { high: 15, low: 9, condition: 'Partly Cloudy' } },
+    { day: 'Tue', tokyo: { high: 20, low: 12, condition: 'Clear' }, sf: { high: 14, low: 9, condition: 'Foggy' } },
+    { day: 'Wed', tokyo: { high: 17, low: 10, condition: 'Light Rain' }, sf: { high: 16, low: 10, condition: 'Breezy' } },
+    { day: 'Thu', tokyo: { high: 19, low: 12, condition: 'Cloudy' }, sf: { high: 17, low: 11, condition: 'Sunny' } },
+    { day: 'Fri', tokyo: { high: 21, low: 13, condition: 'Sunny' }, sf: { high: 16, low: 10, condition: 'Partly Cloudy' } }
+  ];
+  const icons = { 'Sunny': '☀️', 'Clear': '☀️', 'Light Rain': '🌧️', 'Cloudy': '☁️', 'Partly Cloudy': '⛅', 'Foggy': '🌫️', 'Breezy': '💨' };
+  const root = document.getElementById('weather-compare');
+  const find = id => root.querySelector('#' + id);
+  const checked = new Set();
+  let unit = 'C';
+  let days = 5;
+  let currentItems = [];
+
+  function format(value, difference = false) {
+    const converted = unit === 'F' ? value * 1.8 + (difference ? 0 : 32) : value;
+    const rounded = Math.round(converted * 10) / 10;
+    return (difference && rounded > 0 ? '+' : '') + rounded + '°' + unit;
+  }
+
+  function averageDifference(metric) {
+    return forecast.reduce((sum, day) => sum + day.tokyo[metric] - day.sf[metric], 0) / forecast.length;
+  }
+
+  function cityCell(city) {
+    return '<strong>' + format(city.high) + ' / ' + format(city.low) + '</strong>' +
+      '<span class="condition">' + icons[city.condition] + ' ' + city.condition + '</span>';
+  }
+
+  function renderWeather() {
+    find('wc-unit').textContent = unit === 'C' ? 'Switch to °F' : 'Switch to °C';
+    find('wc-unit').setAttribute('aria-pressed', String(unit === 'F'));
+    find('wc-high').textContent = format(averageDifference('high'), true);
+    find('wc-low').textContent = format(averageDifference('low'), true);
+    find('wc-forecast').innerHTML = forecast.map(day =>
+      '<tr><th scope="row">' + day.day + '</th><td>' + cityCell(day.tokyo) + '</td><td>' + cityCell(day.sf) +
+      '</td><td class="delta">' + format(day.tokyo.high - day.sf.high, true) + '</td><td class="delta">' +
+      format(day.tokyo.low - day.sf.low, true) + '</td></tr>'
+    ).join('');
+    const warmestGap = forecast.reduce((largest, day) => day.tokyo.high - day.sf.high > largest.tokyo.high - largest.sf.high ? day : largest);
+    find('wc-insight').textContent = 'The largest daytime gap is on ' + warmestGap.day + ': Tokyo is ' + format(warmestGap.tokyo.high - warmestGap.sf.high, true) + ' warmer. Both cities have the same overnight low on Wednesday.';
+  }
+
+  function getPackingItems() {
+    const items = [
+      { id: 'tops', quantity: days, name: 'Shirts or lightweight tops' },
+      { id: 'underwear', quantity: days, name: 'Pairs of underwear' },
+      { id: 'socks', quantity: days, name: 'Pairs of socks' },
+      { id: 'trousers', quantity: Math.ceil(days / 3), name: 'Pairs of trousers' },
+      { id: 'jacket', quantity: 1, name: 'Lightweight wind-resistant jacket' },
+      { id: 'shoes', quantity: 1, name: 'Pair of comfortable walking shoes' },
+      { id: 'sunscreen', quantity: 1, name: 'Sunscreen' },
+      { id: 'charger', quantity: 1, name: 'Phone charger' }
+    ];
+    const hasRain = forecast.slice(0, days).some(day => day.tokyo.condition.includes('Rain') || day.sf.condition.includes('Rain'));
+    if (hasRain) items.splice(6, 0, { id: 'umbrella', quantity: 1, name: 'Compact umbrella' });
+    return items;
+  }
+
+  function itemKey(item) {
+    return item.id + '-' + item.quantity;
+  }
+
+  function updateProgress() {
+    const completed = currentItems.filter(item => checked.has(itemKey(item))).length;
+    find('wc-progress').max = currentItems.length;
+    find('wc-progress').value = completed;
+    find('wc-progress-label').textContent = completed + ' of ' + currentItems.length + ' items packed';
+  }
+
+  function renderPacking() {
+    currentItems = getPackingItems();
+    find('wc-day-label').textContent = days + (days === 1 ? ' day' : ' days');
+    find('wc-packing-tip').textContent = days >= 3 ? 'Tokyo expects light rain on Wednesday. An umbrella has been added.' : 'Cool mornings in both cities make a lightweight jacket useful.';
+    const list = find('wc-checklist');
+    list.replaceChildren();
+    currentItems.forEach(item => {
+      const key = itemKey(item);
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      const text = document.createElement('span');
+      input.type = 'checkbox';
+      input.checked = checked.has(key);
+      text.textContent = item.quantity + ' × ' + item.name;
+      input.addEventListener('change', () => {
+        if (input.checked) checked.add(key);
+        else checked.delete(key);
+        updateProgress();
+      });
+      label.append(input, text);
+      li.append(label);
+      list.append(li);
+    });
+    updateProgress();
+  }
+
+  find('wc-unit').addEventListener('click', () => {
+    unit = unit === 'C' ? 'F' : 'C';
+    renderWeather();
+  });
+  find('wc-days').addEventListener('input', event => {
+    days = Number(event.target.value);
+    renderPacking();
+  });
+  renderWeather();
+  renderPacking();
+})();
+</script>

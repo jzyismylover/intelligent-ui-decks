@@ -1,0 +1,373 @@
+import { IntelligentUiSandbox } from './components/IntelligentUiSandbox'
+import { PipelineStepper } from './components/PipelineStepper'
+
+export const slides = [
+  {
+    title: 'How OpenAI Built Intelligent UI',
+    notes: '今天我们拆解 OpenAI 刚刚发布的工程文章《How we built Intelligent UI in ChatGPT》，用约 20 分钟讲清三件事：它是什么、一条回答怎样变成可交互界面，以及它为什么比 Markdown、Raw HTML 和预置卡片更适合 AI 对话产品。',
+    content: (
+      <div className="py-6">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#1d4ed8]/10 text-[#1d4ed8] border border-[#1d4ed8]/25">OPENAI ENGINEERING · DEC 2026</span>
+          <span className="mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#dc2626]/10 text-[#dc2626] border border-[#dc2626]/25">REACT 19 + MDX · SWISS LIGHT</span>
+        </div>
+        <h1 className="text-6xl font-black tracking-tight leading-[1.06] text-[#141413] mb-5">
+          How OpenAI Built<br />Intelligent UI in ChatGPT
+        </h1>
+        <p className="text-xl text-[#44403c] max-w-3xl leading-relaxed mb-10">
+          当 LLM 的回答不再止于 Markdown：从流式文本到原生可交互界面的架构拆解，附本地 <code className="bg-stone-200 px-1.5 py-0.5 rounded text-base">Codex CLI</code> 四态真实对比实验。
+        </p>
+        <div className="flex gap-8 mono text-xs text-[#57534e] border-t border-[#d6d3cb] pt-5">
+          <span><strong>01</strong> Intelligent UI 是什么</span>
+          <span><strong>02</strong> 回答如何变成可交互 UI</span>
+          <span><strong>03</strong> 对比 Markdown / HTML / 预置卡片</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: '议程：今天要讲清的三件事',
+    notes: '文章最精彩的地方不是炫酷 UI，而是一个克制的工程取舍：如何在表达力、Token 效率、流式速度和移动端原生质感四个维度同时拿到高分。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#1d4ed8] uppercase tracking-widest mb-2">00 · Agenda</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-7">今天要讲清的三件事</h2>
+        <div className="grid grid-cols-3 gap-5">
+          <div className="p-6 rounded-xl border border-[#141413] bg-[#f7f6f2]">
+            <div className="mono text-3xl font-black text-[#1d4ed8] mb-3">01</div>
+            <div className="font-bold text-lg mb-2">Intelligent UI 是什么</div>
+            <p className="text-sm text-[#44403c] leading-relaxed m-0">为什么回答开始同时包含 Content + Interface？模型如何按需决定文本 vs 微应用？</p>
+          </div>
+          <div className="p-6 rounded-xl border border-[#141413] bg-[#f7f6f2]">
+            <div className="mono text-3xl font-black text-[#dc2626] mb-3">02</div>
+            <div className="font-bold text-lg mb-2">从输出到可交互界面</div>
+            <p className="text-sm text-[#44403c] leading-relaxed m-0">MDX/JSX 格式、服务端流式编译、客户端沙箱、原生渲染器与 Codex 降本实践。</p>
+          </div>
+          <div className="p-6 rounded-xl border border-[#141413] bg-[#f7f6f2]">
+            <div className="mono text-3xl font-black text-[#047857] mb-3">03</div>
+            <div className="font-bold text-lg mb-2">相对旧方案好在哪里</div>
+            <p className="text-sm text-[#44403c] leading-relaxed m-0">四维横评 Markdown / Raw HTML / 预置卡片，并用本机 Codex CLI 真实产出验证。</p>
+          </div>
+        </div>
+        <div className="mt-7 p-3.5 rounded-lg border border-[#d6d3cb] bg-white flex justify-between mono text-xs text-[#57534e]">
+          <span>一手来源：openai.com/index/how-we-built-intelligent-ui</span>
+          <span>Codex Job：codex-261221172020-b2ab1e</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: 'Part 1：Intelligent UI 是什么',
+    notes: '过去的 ChatGPT 只能输出文字表格，或者靠工程师硬编码几张天气/股票卡片。Intelligent UI 把选组件、搭布局、连状态交给了模型，把视觉默认值和安全边界留在系统里。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#1d4ed8] uppercase tracking-widest mb-2">Part 1 · Definition</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-4">Intelligent UI 是什么？</h2>
+        <p className="text-lg text-[#292524] leading-relaxed mb-7 max-w-4xl">
+          让模型在单条回答中<strong className="text-[#1d4ed8]">按需决策</strong>：简单解释继续输出 Markdown 文本；面对比较、测算、筛选、配置等任务时，直接生成任务专属的<strong className="text-[#dc2626]">原生交互微界面</strong>。
+        </p>
+        <div className="grid grid-cols-3 gap-5">
+          <div className="p-5 rounded-xl border-t-4 border-t-[#1d4ed8] border border-[#d6d3cb] bg-[#f7f6f2]">
+            <div className="mono text-[11px] font-bold text-[#1d4ed8] mb-2">CONTENT + INTERFACE</div>
+            <div className="font-bold mb-1.5">表达与界面一体</div>
+            <p className="text-sm text-[#44403c] m-0">模型同时决定“说什么”和“用滑块/表格/对比卡片怎么呈现”。</p>
+          </div>
+          <div className="p-5 rounded-xl border-t-4 border-t-[#dc2626] border border-[#d6d3cb] bg-[#f7f6f2]">
+            <div className="mono text-[11px] font-bold text-[#dc2626] mb-2">MODEL JUDGMENT</div>
+            <div className="font-bold mb-1.5">按需触发不堆砌</div>
+            <p className="text-sm text-[#44403c] m-0">并非每条回答都硬塞卡片，保持聊天界面的高信噪比。</p>
+          </div>
+          <div className="p-5 rounded-xl border-t-4 border-t-[#047857] border border-[#d6d3cb] bg-[#f7f6f2]">
+            <div className="mono text-[11px] font-bold text-[#047857] mb-2">INLINE & NATIVE</div>
+            <div className="font-bold mb-1.5">内联且平台原生</div>
+            <p className="text-sm text-[#44403c] m-0">直接嵌入气泡，共享设计系统默认值并原生响应各端手势。</p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: '核心格式：Markdown + JSX + 轻量 JS',
+    notes: '限制模型的自由度反而提升了输出质量和稳定性。就像给前端工程师一套成熟的设计系统，大家才能专注业务交互而不是调 margin。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#1d4ed8] uppercase tracking-widest mb-2">Part 1 · Response Format</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-5">为什么是 Markdown + JSX + 轻量 JS？</h2>
+        <div className="grid grid-cols-12 gap-6 items-start">
+          <div className="col-span-6">
+            <div className="mono text-[11px] text-[#57534e] mb-2">OpenAI 文章代表示例 · Cookie Stand Calculator</div>
+            <pre>{`## Cookie Stand Calculator
+const [n, setN] = useState(10);
+
+Total Revenue: \${n * 2}
+
+<button onClick={() => setN(n + 1)}>
+  Sell a cookie
+</button>`}</pre>
+            <p className="text-xs text-[#57534e] mt-3">
+              本项目自身就是用 <strong>React + MDX</strong> 编写——它恰好与 Intelligent UI 的语法哲学同构！
+            </p>
+          </div>
+          <div className="col-span-6 flex flex-col gap-3">
+            <div className="p-4 rounded-xl border border-[#d6d3cb] border-l-4 border-l-[#1d4ed8] bg-[#f7f6f2]">
+              <div className="font-bold text-sm mb-1">① 受限原语取代任意 div / CSS</div>
+              <p className="text-xs text-[#44403c] m-0">使用 <code>&lt;Card&gt;</code>、<code>&lt;Grid&gt;</code>、<code>&lt;Slider&gt;</code>、<code>&lt;Table&gt;</code>，远离内联样式噪音。</p>
+            </div>
+            <div className="p-4 rounded-xl border border-[#d6d3cb] border-l-4 border-l-[#dc2626] bg-[#f7f6f2]">
+              <div className="font-bold text-sm mb-1">② 设计系统提供美观默认值</div>
+              <p className="text-xs text-[#44403c] m-0">排版、暗亮主题与可访问性由宿主系统兜底，保证产品一致性。</p>
+            </div>
+            <div className="p-4 rounded-xl border border-[#d6d3cb] border-l-4 border-l-[#047857] bg-[#f7f6f2]">
+              <div className="font-bold text-sm mb-1">③ 后训练聚焦 Judgment</div>
+              <p className="text-xs text-[#44403c] m-0">模型不用浪费注意力微调像素，专注于“何时出 UI、怎么组织最好懂”。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: 'Part 2：四阶段端到端流水线',
+    notes: '整条链路的核心目标是兼顾“聊天流式速度”和“迷你应用交互性”。用户不需要等所有 token 输出完才看到界面，也不用每点一次按钮就再请求一次大模型。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#dc2626] uppercase tracking-widest mb-2">Part 2 · Architecture</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-2">一条回答怎样从模型输出变成可交互界面？</h2>
+        <p className="text-sm text-[#57534e] mb-2">点击下方任意阶段卡片切换细节</p>
+        <PipelineStepper />
+      </div>
+    ),
+  },
+  {
+    title: '深潜 ①：服务端流式编译器与渐进渲染',
+    notes: '服务端编译器扮演了安全网关与格式翻译官的双重角色，把不稳定的模型文本流变成确定性的 UI 树。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#dc2626] uppercase tracking-widest mb-2">Part 2 · Deep Dive ①</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-6">服务端流式编译器与渐进渲染</h2>
+        <div className="grid grid-cols-2 gap-6">
+          <div className="p-6 rounded-xl border border-red-300 bg-red-50/60">
+            <div className="mono text-xs font-bold text-[#dc2626] mb-3">传统痛点 · RAW HTML</div>
+            <ul className="text-sm text-[#292524] space-y-2.5 list-disc pl-5 m-0">
+              <li>必须等 <code>&lt;style&gt;</code>、标签与 <code>&lt;script&gt;</code> 全部闭合</li>
+              <li>半截输出容易触发解析异常或布局抖动</li>
+              <li>即使提前显示 DOM，真正可交互仍然滞后</li>
+            </ul>
+          </div>
+          <div className="p-6 rounded-xl border border-blue-300 bg-blue-50/60">
+            <div className="mono text-xs font-bold text-[#1d4ed8] mb-3">INTELLIGENT UI · 增量编译</div>
+            <ul className="text-sm text-[#292524] space-y-2.5 list-disc pl-5 m-0">
+              <li>边收 token 边做增量 AST/IR 解析，容忍中间态</li>
+              <li>将合法子树提前编译为 <strong>JS 程序 + JSON 数据</strong></li>
+              <li>原语白名单校验与参数过滤，阻断非法结构</li>
+              <li><strong>回答尚未结束时，控件已可点击与拖动</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: '深潜 ②：客户端沙箱、红队与原生渲染',
+    notes: '只要允许模型生成带逻辑的代码，安全就是一票否决项。OpenAI 把程序关进受限沙箱，并用自动化红队验证 Prompt Injection 与数据外泄边界。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#dc2626] uppercase tracking-widest mb-2">Part 2 · Deep Dive ②</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-6">客户端沙箱、安全红队与原生渲染</h2>
+        <div className="grid grid-cols-3 gap-5">
+          <div className="p-5 rounded-xl border border-[#d6d3cb] bg-[#f7f6f2]">
+            <div className="mono text-[11px] font-bold text-[#1d4ed8] mb-2">LOCAL STATE</div>
+            <div className="font-bold text-base mb-2">零 LLM 往返交互</div>
+            <p className="text-sm text-[#44403c] m-0">单位切换、滑块筛选与勾选框全部在端侧即时重算，毫秒级反馈。</p>
+          </div>
+          <div className="p-5 rounded-xl border border-red-300 bg-red-50/50">
+            <div className="mono text-[11px] font-bold text-[#dc2626] mb-2">RED TEAMING</div>
+            <div className="font-bold text-base mb-2">受限沙箱 + 自动红队</div>
+            <p className="text-sm text-[#44403c] m-0">隔离运行时与收窄 API；用自动化红队模拟 Prompt Injection 与数据外泄。</p>
+          </div>
+          <div className="p-5 rounded-xl border border-emerald-300 bg-emerald-50/50">
+            <div className="mono text-[11px] font-bold text-[#047857] mb-2">NO WEBVIEW</div>
+            <div className="font-bold text-base mb-2">放弃移动端 WebView</div>
+            <p className="text-sm text-[#44403c] m-0">告别“聊天气泡里嵌网页”的卡顿割裂，直接映射为 iOS / Android 原生组件。</p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: '深潜 ③：Codex 剖析将 CPU 开销压回个位数',
+    notes: '这是文章中极具工程含金量的真实数字：先用真实压测暴露问题，再让 Codex 在数天内实施数十项编译与缓存优化。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#dc2626] uppercase tracking-widest mb-2">Part 2 · Deep Dive ③</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-6">工程实战：用 Codex 把 CPU 开销压回个位数</h2>
+        <div className="grid grid-cols-2 gap-6 mb-6">
+          <div className="p-8 rounded-xl border-2 border-[#dc2626] bg-red-50/40 text-center">
+            <div className="mono text-xs font-bold text-[#dc2626] uppercase mb-2">早期内部压测</div>
+            <div className="mono text-6xl font-black text-[#dc2626] my-2">&gt;+100%</div>
+            <div className="text-sm text-[#44403c]">动态编译让服务端 CPU 直接翻倍</div>
+          </div>
+          <div className="p-8 rounded-xl border-2 border-[#047857] bg-emerald-50/40 text-center">
+            <div className="mono text-xs font-bold text-[#047857] uppercase mb-2">全量上线水平</div>
+            <div className="mono text-6xl font-black text-[#047857] my-2">低个位数%</div>
+            <div className="text-sm text-[#44403c]">借助 Codex 数天内落地数十项热点优化</div>
+          </div>
+        </div>
+        <div className="p-4 rounded-lg border-l-4 border-l-[#141413] bg-[#f7f6f2] text-sm text-[#292524]">
+          <strong>启示：</strong>新交互范式上线前总会碰上算力悬崖；用真实负载剖析 + 编程 Agent 批量微优化，是快速跨过门槛的实战路径。
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: 'Part 3：四维横评（对比旧方案）',
+    notes: '没有哪一种旧方案能同时满足表达力、效率、原生质感与安全边界，这才是 OpenAI 自建编译与运行时栈的根本原因。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#047857] uppercase tracking-widest mb-2">Part 3 · Comparison</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-2">为什么不是 Markdown / HTML / 预置卡片？</h2>
+        <p className="text-xs text-[#57534e] mb-5">锚定场景：对比东京 vs 旧金山 5 天天气，计算温差，支持 °C/°F 切换与 1–5 天动态行李清单</p>
+        <table>
+          <thead>
+            <tr>
+              <th>方案</th>
+              <th>定制对比能力</th>
+              <th>Token 效率</th>
+              <th>本地交互</th>
+              <th>流式体验</th>
+              <th>移动端原生质感</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Markdown</strong></td><td>仅静态表格</td><td className="mono text-[#047857] font-semibold">极高</td><td className="text-[#dc2626]">✗ 无</td><td className="text-[#047857]">✓ 友好</td><td className="text-[#047857]">✓ 高</td></tr>
+            <tr><td><strong>Prebuilt Card JSON</strong></td><td className="text-[#dc2626]">只能堆两张单城卡</td><td className="mono text-[#047857] font-semibold">高</td><td>受 Schema 限制</td><td className="text-[#047857]">✓ 友好</td><td className="text-[#047857]">✓ 极高</td></tr>
+            <tr><td><strong>Raw HTML + CSS + JS</strong></td><td className="text-[#047857]">极高</td><td className="mono text-[#dc2626] font-semibold">低（样板膨胀）</td><td className="text-[#047857]">✓ 有</td><td className="text-[#dc2626]">✗ 需等闭合</td><td className="text-[#dc2626]">✗ WebView 割裂</td></tr>
+            <tr className="bg-blue-50 font-semibold"><td className="text-[#1d4ed8]">Intelligent UI</td><td className="text-[#047857]">高（原语组合）</td><td className="mono text-[#1d4ed8]">较高（省 30.2%）</td><td className="text-[#047857]">✓ 零往返</td><td className="text-[#047857]">✓ 增量编译</td><td className="text-[#047857]">✓ 原生渲染</td></tr>
+          </tbody>
+        </table>
+      </div>
+    ),
+  },
+  {
+    title: 'Codex CLI 四态真实对比实验数据',
+    notes: '这是我们刚刚用 cospan 调本地 Codex CLI 跑出来的真实原始产出指标。Intelligent UI 比 Raw HTML 省掉了约 30.2% 的字符与估算 Token。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#047857] uppercase tracking-widest mb-2">Part 3 · Codex Benchmark</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-1">本地 Codex CLI 四态真实对比实验</h2>
+        <p className="mono text-xs text-[#57534e] mb-5">cospan → codex · gpt-6.2-sol · effort=high · readonly · 177.5s · codex-261221172020-b2ab1e</p>
+        <div className="grid grid-cols-12 gap-6 items-center">
+          <div className="col-span-7">
+            <table>
+              <thead><tr><th>格式</th><th>Chars</th><th>Lines</th><th>~Tokens*</th><th>可交互</th></tr></thead>
+              <tbody>
+                <tr><td>Markdown</td><td className="mono">1,940</td><td className="mono">52</td><td className="mono">~485</td><td className="text-[#dc2626]">✗</td></tr>
+                <tr><td>Prebuilt Card JSON</td><td className="mono">2,407</td><td className="mono">106</td><td className="mono">~602</td><td className="text-[#dc2626]">✗</td></tr>
+                <tr><td>Raw HTML + CSS + JS</td><td className="mono text-[#dc2626] font-bold">9,786</td><td className="mono">185</td><td className="mono text-[#dc2626] font-bold">~2,447</td><td className="text-[#047857]">✓</td></tr>
+                <tr className="bg-blue-50 font-semibold"><td className="text-[#1d4ed8]">Intelligent UI</td><td className="mono text-[#1d4ed8]">6,827</td><td className="mono">191</td><td className="mono text-[#1d4ed8]">~1,707</td><td className="text-[#047857]">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="col-span-5 p-5 rounded-xl border border-[#d6d3cb] bg-[#f7f6f2] space-y-3">
+            <div className="mono text-[11px] font-bold text-[#57534e]">字符体积相对 Raw HTML</div>
+            {[
+              { name: 'Markdown', pct: '20%', color: 'bg-stone-500', label: '1,940' },
+              { name: 'Card JSON', pct: '25%', color: 'bg-amber-500', label: '2,407' },
+              { name: 'Intelligent UI', pct: '70%', color: 'bg-[#1d4ed8]', label: '6,827 (-30.2%)' },
+              { name: 'Raw HTML', pct: '100%', color: 'bg-[#dc2626]', label: '9,786' },
+            ].map((row) => (
+              <div key={row.name}>
+                <div className="flex justify-between text-xs mb-1"><span>{row.name}</span><span className="mono">{row.label}</span></div>
+                <div className="h-2.5 bg-stone-200 rounded"><div className={`h-full ${row.color} rounded`} style={{ width: row.pct }} /></div>
+              </div>
+            ))}
+            <div className="mono text-[10px] text-[#78716c]">*approxTokens = Math.ceil(chars / 4)</div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: 'Codex 实测代码片段对照',
+    notes: 'Raw HTML 把大量 Token 浪费在 CSS 像素和 DOM 胶水上；Prebuilt Card 锁死在固定 schema；Intelligent UI 把每一行都留给了语义与交互。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#047857] uppercase tracking-widest mb-2">Part 3 · Real Code Excerpts</div>
+        <h2 className="text-4xl font-extrabold tracking-tight mb-4">实测代码片段对照：Token 花在了哪里？</h2>
+        <div className="grid grid-cols-3 gap-4">
+          <div>
+            <div className="mono text-[11px] font-bold text-[#dc2626] mb-1.5">Raw HTML · 前 28 行全是 CSS</div>
+            <pre>{`<style>
+#weather-compare {
+  max-width: 900px;
+}
+.summary {
+  display: grid; gap: 12px;
+}
+@media (max-width:540px){...}
+</style>`}</pre>
+          </div>
+          <div>
+            <div className="mono text-[11px] font-bold text-amber-700 mb-1.5">Card JSON · 两张单城卡片</div>
+            <pre>{`{
+  "cards": [
+    { "type": "weather_forecast",
+      "data": { "city": "Tokyo" } },
+    { "type": "weather_forecast",
+      "data": { "city": "SF" } }
+  ]
+}`}</pre>
+          </div>
+          <div>
+            <div className="mono text-[11px] font-bold text-[#1d4ed8] mb-1.5">Intelligent UI · 语义原语</div>
+            <pre>{`const [unit, setUnit] = useState('C');
+const [days, setDays] = useState(5);
+
+<Slider value={days} min={1} max={5}
+  onChange={setDays} />
+<Checklist items={packingItems} />`}</pre>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: 'Live Playground：交互式复现',
+    notes: '大家可以现场切换 °C/°F、拖动 1–5 天滑块、勾选清单、点击 Cookie Stand 计数器，感受零 LLM 往返的本地状态交互。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#1d4ed8] uppercase tracking-widest mb-1">Live Playground · React 19</div>
+        <h2 className="text-3xl font-extrabold tracking-tight mb-2">交互式复现：流式源码 + 本地状态即时重算</h2>
+        <IntelligentUiSandbox />
+      </div>
+    ),
+  },
+  {
+    title: '总结与团队落地启示（Q&A）',
+    notes: '最后留给大家三条可落地的工程建议。按 G 可打开全部 13 页总览，按 S 可查看演讲者备注。',
+    content: (
+      <div>
+        <div className="mono text-[11px] font-bold text-[#1d4ed8] uppercase tracking-widest mb-2">Summary & Takeaways</div>
+        <h2 className="text-5xl font-black tracking-tight mb-7">三条可落地的工程启示</h2>
+        <div className="grid grid-cols-3 gap-5 mb-8">
+          <div className="p-6 rounded-xl border border-[#d6d3cb] border-t-4 border-t-[#1d4ed8] bg-[#f7f6f2]">
+            <div className="font-bold mb-2">01 · 约束即生产力</div>
+            <p className="text-sm text-[#44403c] m-0">受限原语 + 高质量默认设计系统，远比自由 CSS 更省 Token、更稳定。</p>
+          </div>
+          <div className="p-6 rounded-xl border border-[#d6d3cb] border-t-4 border-t-[#dc2626] bg-[#f7f6f2]">
+            <div className="font-bold mb-2">02 · 微交互留在端侧</div>
+            <p className="text-sm text-[#44403c] m-0">模型管结构与规则，微交互交给沙箱本地状态，拒绝每次点击调模型。</p>
+          </div>
+          <div className="p-6 rounded-xl border border-[#d6d3cb] border-t-4 border-t-[#047857] bg-[#f7f6f2]">
+            <div className="font-bold mb-2">03 · 渐进式演进</div>
+            <p className="text-sm text-[#44403c] m-0">先从 Markdown / MDX 卡片起步，定制需求爆发后再补流式编译与沙箱。</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-[#d6d3cb] pt-5">
+          <div className="text-2xl font-black">Q &amp; A · Thank You!</div>
+          <div className="mono text-xs text-[#57534e]">React 19 + MDX · Swiss Light Studio</div>
+        </div>
+      </div>
+    ),
+  },
+]

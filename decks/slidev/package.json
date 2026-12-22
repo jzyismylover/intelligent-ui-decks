@@ -1,0 +1,15 @@
+{
+  "name": "@zy-slidev/deck-slidev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base /slidev/ --out dist"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.5.1",
+    "@slidev/theme-default": "latest",
+    "vue": "^3.5.13"
+  }
+}

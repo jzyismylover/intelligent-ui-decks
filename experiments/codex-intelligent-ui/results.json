@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "jobId": "codex-261221172020-b2ab1e",
+    "sessionId": "01a2999e-5644-7fb1-8002-be3f88f4e241",
+    "executedAt": "2026-12-22T01:23:17+08:00",
+    "tool": "cospan -> codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "durationSec": 177.5,
+    "scenario": "5-day weather comparison: Tokyo vs. San Francisco + °C/°F toggle + 1-5 day interactive packing checklist"
+  },
+  "formats": {
+    "markdown": {
+      "label": "Markdown",
+      "rawPath": "experiments/codex-intelligent-ui/raw/markdown.md",
+      "metrics": {
+        "chars": 1940,
+        "bytes": 2034,
+        "lines": 52,
+        "approxTokens": 485
+      },
+      "qualitative": {
+        "supportsLocalInteractivity": false,
+        "supportsBespokeComparison": true,
+        "mobileNativeFit": "高（纯文本/基础表格）",
+        "streamingReady": true,
+        "strengths": "Token 最省、流式友好、模型零学习成本",
+        "weaknesses": "纯静态：无法切换 °C/°F、无滑块、行李清单无法动态重算"
+      },
+      "snippet": "# Tokyo vs. San Francisco — 5-day weather forecast\n\nTokyo is expected to be warmer throughout the week, while San Francisco will experience cooler mornings and occasional fog.\n\n*Forecast data is illustrative. All temperatures are in °C.*\n\n## 5-day comparison\n\n| Day | Tokyo | San Francisco | High Δ | Low Δ |\n|---|---|---|---:|---:|\n| Mon | ☀️ Sunny · 18°/11° | ⛅ Partly Cloudy · 15°/9° | +3° | +2° |\n| Tue | ☀️ Clear · 20°/12° | 🌫️ Foggy · 14°/9° | +6° | +3° |\n| Wed | 🌧️ Light Rain · 17°/10° | 💨 Breezy · 16°/10° | +1° | 0° |\n| Thu | ☁️ Cloudy · 19°/12° | ☀️ Sunny · 17°/11° | +2° | +1° |\n| Fri | ☀️ Sunny · 21°/13° | ⛅ Partly Cloudy · 16°/10° | +5° | +3° |\n\n## Temperature differences\n"
+    },
+    "raw_html": {
+      "label": "Raw HTML + CSS + JS",
+      "rawPath": "experiments/codex-intelligent-ui/raw/raw.html",
+      "metrics": {
+        "chars": 9786,
+        "bytes": 9822,
+        "lines": 185,
+        "approxTokens": 2447
+      },
+      "qualitative": {
+        "supportsLocalInteractivity": true,
+        "supportsBespokeComparison": true,
+        "mobileNativeFit": "低（需 WebView，体验割裂易卡顿）",
+        "streamingReady": false,
+        "strengths": "表达力理论无限，可完整实现交互",
+        "weaknesses": "大量 CSS/DOM 样板导致 Token 暴涨、样式易污染、移动端 WebView 生硬且需等闭合"
+      },
+      "snippet": "<style>\n  #weather-compare { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; color: #202124; line-height: 1.5; }\n  #weather-compare * { box-sizing: border-box; }\n  #weather-compare h2, #weather-compare h3 { margin: 0 0 12px; }\n  #weather-compare .muted { color: #62666c; font-size: 0.875rem; }\n  #weather-compare .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }\n  #weather-compare button { border: 1px solid #c8cdd4; background: #f7f8fa; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; color: #202124; }\n  #weather-compare .summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }\n  #weather-compare .metric { background: #f3f6fa; border-radius: 10px; padding: 16px; }\n  #weather-compare .metric strong { display: block; font-size: 1.8rem; color: #1d4ed8; }\n  #weather-compare .table-wrap { overflow-x: auto; }\n  #weather-compare table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: 0.875rem; }\n  #weather-compare caption { text-align: left; margin-bottom: 8px; color: #62666c; }\n  #weather-compare th, #weather-compare td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e5e9; }\n  #weather-compare thead { background: #f7f8fa; }\n  #weather-compare .condition { display: block; color: #62666c; font-size: 0.75rem; }\n  #weather-compare .delta { color: #9a3412; font-weight: 600; white-space: nowrap; }\n  #weather-compare .packing { border: 1px solid #dce0e5; border-radius: 12px; padding: 20px; margin-top: 24px; }"
+    },
+    "prebuilt_card_json": {
+      "label": "预置卡片 JSON（Prebuilt Cards）",
+      "rawPath": "experiments/codex-intelligent-ui/raw/prebuilt-card.json",
+      "metrics": {
+        "chars": 2407,
+        "bytes": 2407,
+        "lines": 106,
+        "approxTokens": 602
+      },
+      "qualitative": {
+        "supportsLocalInteractivity": false,
+        "supportsBespokeComparison": false,
+        "mobileNativeFit": "高（原生卡片组件）",
+        "streamingReady": true,
+        "strengths": "外观精致、渲染极快、安全边界清晰",
+        "weaknesses": "Schema 写死：两城对比只能堆两张单城卡片，无法表达定制温差或动态行李清单"
+      },
+      "snippet": "{\n  \"cards\": [\n    {\n      \"type\": \"weather_forecast\",\n      \"version\": 1,\n      \"data\": {\n        \"location\": {\n          \"city\": \"Tokyo\",\n          \"country\": \"Japan\",\n          \"timezone\": \"Asia/Tokyo\"\n        },\n        \"title\": \"Tokyo\",\n        \"subtitle\": \"5-day illustrative forecast\",\n        \"temperatureUnit\": \"C\",\n        \"forecast\": [\n          {\n            \"day\": \"Mon\",\n            \"icon\": \"sunny\","
+    },
+    "intelligent_ui": {
+      "label": "Intelligent UI（MDX + JSX + useState）",
+      "rawPath": "experiments/codex-intelligent-ui/raw/intelligent-ui.mdx",
+      "metrics": {
+        "chars": 6827,
+        "bytes": 6871,
+        "lines": 191,
+        "approxTokens": 1707
+      },
+      "qualitative": {
+        "supportsLocalInteractivity": true,
+        "supportsBespokeComparison": true,
+        "mobileNativeFit": "高（映射平台原生组件）",
+        "streamingReady": true,
+        "strengths": "声明式受限原语 + 默认设计系统、流式可增量编译、本地状态零 LLM 往返",
+        "weaknesses": "需要投入服务端流式编译器、客户端沙箱与自动化红队安全体系"
+      },
+      "snippet": "# Tokyo vs. San Francisco\n\nTokyo has the warmer forecast across all five days. Compare daily temperatures, switch units, and customize your packing list for your trip.\n\n*Monday–Friday · Illustrative forecast data*\n\n```jsx\nconst forecast = [\n  { day: 'Mon', tokyo: [18, 11, '☀️ Sunny'], sf: [15, 9, '⛅ Partly Cloudy'] },\n  { day: 'Tue', tokyo: [20, 12, '☀️ Clear'], sf: [14, 9, '🌫️ Foggy'] },\n  { day: 'Wed', tokyo: [17, 10, '🌧️ Light Rain'], sf: [16, 10, '💨 Breezy'] },\n  { day: 'Thu', tokyo: [19, 12, '☁️ Cloudy'], sf: [17, 11, '☀️ Sunny'] },\n  { day: 'Fri', tokyo: [21, 13, '☀️ Sunny'], sf: [16, 10, '⛅ Partly Cloudy'] }\n];\n\nfunction WeatherComparison() {\n  const [unit, setUnit] = useState('C');\n  const [days, setDays] = useState(5);"
+    }
+  }
+}

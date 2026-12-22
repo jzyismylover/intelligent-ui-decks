@@ -1,0 +1,24 @@
+{
+  "name": "zy-slidev-intelligent-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "scripts": {
+    "dev:slidev": "pnpm --filter @zy-slidev/deck-slidev dev",
+    "dev:animotion": "pnpm --filter @zy-slidev/deck-animotion dev",
+    "dev:react-mdx": "pnpm --filter @zy-slidev/deck-react-mdx dev",
+    "dev:marp": "pnpm --filter @zy-slidev/deck-marp dev",
+    "dev:portal": "pnpm --filter @zy-slidev/portal dev",
+    "build:slidev": "pnpm --filter @zy-slidev/deck-slidev build",
+    "build:animotion": "pnpm --filter @zy-slidev/deck-animotion build",
+    "build:react-mdx": "pnpm --filter @zy-slidev/deck-react-mdx build",
+    "build:marp": "pnpm --filter @zy-slidev/deck-marp build",
+    "build:portal": "pnpm --filter @zy-slidev/portal build",
+    "build": "pnpm run build:slidev && pnpm run build:animotion && pnpm run build:react-mdx && pnpm run build:marp && pnpm run build:portal && node scripts/assemble-dist.mjs",
+    "preview": "node scripts/serve-dist.mjs",
+    "verify:experiment": "node scripts/verify-experiment.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "verify:all": "pnpm run verify:experiment && pnpm run build && pnpm run verify:dist"
+  }
+}

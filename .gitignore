@@ -1,0 +1,15 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+**/.slidev/
+.vite/
+*.local
+
+# OS & Logs
+.DS_Store
+*.log
+
+# SDD raw execution artifacts (never ignore .spec/ or specs/ wholesale)
+.spec/*/evidence/
+.spec/*/delegation/
+.spec/*/artifacts/

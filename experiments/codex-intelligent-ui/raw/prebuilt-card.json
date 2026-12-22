@@ -1,0 +1,106 @@
+{
+  "cards": [
+    {
+      "type": "weather_forecast",
+      "version": 1,
+      "data": {
+        "location": {
+          "city": "Tokyo",
+          "country": "Japan",
+          "timezone": "Asia/Tokyo"
+        },
+        "title": "Tokyo",
+        "subtitle": "5-day illustrative forecast",
+        "temperatureUnit": "C",
+        "forecast": [
+          {
+            "day": "Mon",
+            "icon": "sunny",
+            "condition": "Sunny",
+            "high": 18,
+            "low": 11
+          },
+          {
+            "day": "Tue",
+            "icon": "clear",
+            "condition": "Clear",
+            "high": 20,
+            "low": 12
+          },
+          {
+            "day": "Wed",
+            "icon": "light_rain",
+            "condition": "Light Rain",
+            "high": 17,
+            "low": 10
+          },
+          {
+            "day": "Thu",
+            "icon": "cloudy",
+            "condition": "Cloudy",
+            "high": 19,
+            "low": 12
+          },
+          {
+            "day": "Fri",
+            "icon": "sunny",
+            "condition": "Sunny",
+            "high": 21,
+            "low": 13
+          }
+        ]
+      }
+    },
+    {
+      "type": "weather_forecast",
+      "version": 1,
+      "data": {
+        "location": {
+          "city": "San Francisco",
+          "country": "United States",
+          "timezone": "America/Los_Angeles"
+        },
+        "title": "San Francisco",
+        "subtitle": "5-day illustrative forecast",
+        "temperatureUnit": "C",
+        "forecast": [
+          {
+            "day": "Mon",
+            "icon": "partly_cloudy",
+            "condition": "Partly Cloudy",
+            "high": 15,
+            "low": 9
+          },
+          {
+            "day": "Tue",
+            "icon": "foggy",
+            "condition": "Foggy",
+            "high": 14,
+            "low": 9
+          },
+          {
+            "day": "Wed",
+            "icon": "windy",
+            "condition": "Breezy",
+            "high": 16,
+            "low": 10
+          },
+          {
+            "day": "Thu",
+            "icon": "sunny",
+            "condition": "Sunny",
+            "high": 17,
+            "low": 11
+          },
+          {
+            "day": "Fri",
+            "icon": "partly_cloudy",
+            "condition": "Partly Cloudy",
+            "high": 16,
+            "low": 10
+          }
+        ]
+      }
+    }
+  ]
+}

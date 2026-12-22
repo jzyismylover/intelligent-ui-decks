@@ -1,0 +1,92 @@
+schema_version: 1
+change:
+  id: intelligent-ui-decks
+  title: Intelligent UI 多框架技术分享 PPT 与 Codex 实测对比
+lifecycle:
+  status: ready_to_archive
+  current_phase: 5
+  archive_ready: false
+mode:
+  level: standard
+compatibility:
+  format: v1
+execution:
+  mode: autopilot
+  workspace_isolation: in_place
+  status: awaiting_review
+  context_policy: fresh_worker
+  authorization:
+    source: user_message
+    summary: 直接端到端推进：生成完整 SDD 契约后连续实现 4 套候选 PPT、执行 Codex 四态对比实验并提供统一预览对比导航页
+    phases:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    work_items:
+    - WORK-P1-001
+    - WORK-P1-002
+    - WORK-P2-001
+    - WORK-P2-002
+    - WORK-P3-001
+    - WORK-P3-002
+    - WORK-P4-001
+    - WORK-P4-002
+    - WORK-P5-001
+    plan_version: roadmap@0.1
+    authorized_at: '2026-12-22T01:20:00+08:00'
+  stop_conditions:
+  - 授权范围内已无可运行项，剩余项均已终态或受阻
+  - 外部工具 cospan/codex 失败且无法产出现实实验结果
+  - 必需验证失败两次且无法在当前契约内修复
+  max_repair_attempts: 2
+  compacted_at: '2026-12-22T22:08:09+08:00'
+artifacts:
+  survey:
+    path: 00_survey_report.md
+    version: '0.1'
+    status: frozen
+    based_on: []
+  spec:
+    path: 01_spec.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - survey@0.1
+  design:
+    path: 02_design.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - spec@0.1
+  tests:
+    path: 03_tests.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - spec@0.1
+    - design@0.1
+  roadmap:
+    path: 04_roadmap.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - design@0.1
+    - tests@0.1
+  readme:
+    path: README.md
+    version: '0.1'
+    status: active
+    based_on:
+    - roadmap@0.1
+lineage:
+  relation: null
+  target: null
+review:
+  status: approved
+  decision: approved
+  report_markdown: reviews/final-review.md
+next_action:
+  type: ask_user
+  reason: 请用户验收四套 PPT 并确认是否将 .spec/intelligent-ui-decks 归档至 specs/

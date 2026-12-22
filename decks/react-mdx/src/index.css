@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f6f2;
+  --ink: #141413;
+  --muted: #5f5e59;
+  --line: #d6d3cb;
+  --cobalt: #1d4ed8;
+  --vermilion: #dc2626;
+  --emerald: #047857;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+code,
+pre,
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.mdx-slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.mdx-slide th {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 2px solid #141413;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #44403c;
+}
+
+.mdx-slide td {
+  padding: 0.52rem 0.7rem;
+  border-bottom: 1px solid #d6d3cb;
+  vertical-align: top;
+}
+
+.mdx-slide pre {
+  background: #18181b;
+  color: #e4e4e7;
+  padding: 0.9rem 1.05rem;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  border: 1px solid #27272a;
+}

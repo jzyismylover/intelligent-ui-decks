@@ -1,0 +1,191 @@
+# Tokyo vs. San Francisco
+
+Tokyo has the warmer forecast across all five days. Compare daily temperatures, switch units, and customize your packing list for your trip.
+
+*Monday–Friday · Illustrative forecast data*
+
+```jsx
+const forecast = [
+  { day: 'Mon', tokyo: [18, 11, '☀️ Sunny'], sf: [15, 9, '⛅ Partly Cloudy'] },
+  { day: 'Tue', tokyo: [20, 12, '☀️ Clear'], sf: [14, 9, '🌫️ Foggy'] },
+  { day: 'Wed', tokyo: [17, 10, '🌧️ Light Rain'], sf: [16, 10, '💨 Breezy'] },
+  { day: 'Thu', tokyo: [19, 12, '☁️ Cloudy'], sf: [17, 11, '☀️ Sunny'] },
+  { day: 'Fri', tokyo: [21, 13, '☀️ Sunny'], sf: [16, 10, '⛅ Partly Cloudy'] }
+];
+
+function WeatherComparison() {
+  const [unit, setUnit] = useState('C');
+  const [days, setDays] = useState(5);
+  const [checked, setChecked] = useState({});
+
+  const format = (value, difference = false) => {
+    const converted = unit === 'F'
+      ? value * 1.8 + (difference ? 0 : 32)
+      : value;
+    const rounded = Math.round(converted * 10) / 10;
+    return `${difference && rounded > 0 ? '+' : ''}${rounded}°${unit}`;
+  };
+
+  const average = values =>
+    values.reduce((sum, value) => sum + value, 0) / values.length;
+
+  const highDiff = average(forecast.map(day => day.tokyo[0] - day.sf[0]));
+  const lowDiff = average(forecast.map(day => day.tokyo[1] - day.sf[1]));
+  const largestGap = forecast.reduce((largest, day) =>
+    day.tokyo[0] - day.sf[0] > largest.tokyo[0] - largest.sf[0] ? day : largest
+  );
+
+  const tripForecast = forecast.slice(0, days);
+  const hasRain = tripForecast.some(day =>
+    day.tokyo[2].includes('Rain') || day.sf[2].includes('Rain')
+  );
+
+  const packingItems = [
+    { id: 'tops', quantity: days, label: 'Shirts or lightweight tops' },
+    { id: 'underwear', quantity: days, label: 'Pairs of underwear' },
+    { id: 'socks', quantity: days, label: 'Pairs of socks' },
+    { id: 'trousers', quantity: Math.ceil(days / 3), label: 'Pairs of trousers' },
+    { id: 'jacket', quantity: 1, label: 'Lightweight wind-resistant jacket' },
+    { id: 'shoes', quantity: 1, label: 'Pair of comfortable walking shoes' },
+    ...(hasRain ? [{ id: 'umbrella', quantity: 1, label: 'Compact umbrella' }] : []),
+    { id: 'sunscreen', quantity: 1, label: 'Sunscreen' },
+    { id: 'charger', quantity: 1, label: 'Phone charger' }
+  ];
+
+  const checklistItems = packingItems.map(item => {
+    const id = `${item.id}-${item.quantity}`;
+    return {
+      id,
+      label: `${item.quantity} × ${item.label}`,
+      checked: Boolean(checked[id])
+    };
+  });
+  const completed = checklistItems.filter(item => item.checked).length;
+
+  const renderCity = city => (
+    <Stack gap="xs">
+      <Text weight="medium">{format(city[0])} / {format(city[1])}</Text>
+      <Text size="sm" tone="secondary">{city[2]}</Text>
+    </Stack>
+  );
+
+  return (
+    <Stack gap="lg">
+      <Card>
+        <Stack gap="md">
+          <Inline align="center" justify="between">
+            <Heading size="lg">5-day forecast</Heading>
+            <Toggle
+              label="Temperature unit"
+              value={unit}
+              options={[
+                { label: '°C', value: 'C' },
+                { label: '°F', value: 'F' }
+              ]}
+              onChange={setUnit}
+            />
+          </Inline>
+
+          <Grid columns={2} gap="sm">
+            <Card variant="subtle">
+              <Text size="sm" tone="secondary">Average high difference</Text>
+              <Heading size="xl">{format(highDiff, true)}</Heading>
+              <Badge tone="info">Tokyo warmer</Badge>
+            </Card>
+            <Card variant="subtle">
+              <Text size="sm" tone="secondary">Average low difference</Text>
+              <Heading size="xl">{format(lowDiff, true)}</Heading>
+              <Badge tone="info">Tokyo warmer</Badge>
+            </Card>
+          </Grid>
+
+          <Table
+            caption="High / low temperatures · Tokyo minus San Francisco"
+            columns={[
+              { key: 'day', label: 'Day' },
+              { key: 'tokyo', label: 'Tokyo' },
+              { key: 'sf', label: 'San Francisco' },
+              { key: 'highDelta', label: 'High Δ', align: 'end' },
+              { key: 'lowDelta', label: 'Low Δ', align: 'end' }
+            ]}
+            rows={forecast.map(day => ({
+              id: day.day,
+              day: day.day,
+              tokyo: renderCity(day.tokyo),
+              sf: renderCity(day.sf),
+              highDelta: (
+                <Badge tone="warning">
+                  {format(day.tokyo[0] - day.sf[0], true)}
+                </Badge>
+              ),
+              lowDelta: format(day.tokyo[1] - day.sf[1], true)
+            }))}
+          />
+
+          <Text size="sm" tone="secondary">
+            The largest daytime gap is on {largestGap.day}, when Tokyo is
+            {' '}{format(largestGap.tokyo[0] - largestGap.sf[0], true)} warmer.
+            Both cities have the same overnight low on Wednesday.
+          </Text>
+        </Stack>
+      </Card>
+
+      <Card>
+        <Stack gap="md">
+          <Inline align="center" justify="between">
+            <Heading size="lg">Packing checklist</Heading>
+            <Badge>{days} {days === 1 ? 'day' : 'days'}</Badge>
+          </Inline>
+          <Text size="sm" tone="secondary">
+            Recommended for both cities, with your trip starting on Monday.
+          </Text>
+
+          <Slider
+            label="Trip duration"
+            value={days}
+            min={1}
+            max={5}
+            step={1}
+            onChange={setDays}
+            formatValue={value => `${value} ${value === 1 ? 'day' : 'days'}`}
+            marks={[
+              { value: 1, label: '1' },
+              { value: 2, label: '2' },
+              { value: 3, label: '3' },
+              { value: 4, label: '4' },
+              { value: 5, label: '5' }
+            ]}
+          />
+
+          {hasRain ? (
+            <Alert tone="info" title="Rain expected on Wednesday">
+              A compact umbrella has been added to your checklist.
+            </Alert>
+          ) : (
+            <Text size="sm" tone="secondary">
+              Cool mornings in both cities make a lightweight jacket useful.
+            </Text>
+          )}
+
+          <Progress
+            value={completed}
+            max={checklistItems.length}
+            label={`${completed} of ${checklistItems.length} items packed`}
+          />
+
+          <Checklist
+            items={checklistItems}
+            onChange={(id, isChecked) =>
+              setChecked(previous => ({ ...previous, [id]: isChecked }))
+            }
+          />
+        </Stack>
+      </Card>
+    </Stack>
+  );
+}
+
+<WeatherComparison />
+```
+
+**Packing tip:** Dress in layers. Tokyo's afternoons are generally warmer, while San Francisco's fog and coastal breezes make a lightweight wind-resistant jacket particularly useful.

@@ -1,0 +1,6 @@
+packages:
+  - "decks/*"
+  - "portal"
+
+allowBuilds:
+  esbuild: true
