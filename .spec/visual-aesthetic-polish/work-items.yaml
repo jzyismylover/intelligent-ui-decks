@@ -1,0 +1,384 @@
+schema_version: 1
+change: visual-aesthetic-polish
+phases:
+- phase: 1
+  title: 对比门户极简工作室重构与 Slidev 暗黑工程蓝图精修
+  goal: 消除门户与 Slidev 的霓虹彩虹卡片、Emoji 图标与通用模板感，植入微缩 16:9 舞台预览、定制 SVG 架构图解、展示字体与气泡态 Playground
+  satisfies:
+  - AC-001
+  - AC-002
+  - AC-003
+  - AC-004
+  layers:
+    frontend:
+      applicable: true
+    docs:
+      applicable: false
+      reason: 共享内容大纲 content/outline.md 保持稳定不变
+    backend:
+      applicable: false
+      reason: 静态前端门户与 Slidev SPA
+  depends_on: []
+  work_items:
+  - WORK-P1-001
+  - WORK-P1-002
+  checks:
+  - id: CHECK-P1-BUILD
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:portal && pnpm run build:slidev
+    expected: Portal 与 Slidev 零报错构建成功，/slidev/ 子路径资源前缀正确
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:32:00+08:00'
+    exit_code: 0
+    summary: Portal (386ms) 与 Slidev v53.5.1 (876ms) 零报错构建成功，静态资源前缀匹配 /assets/ 与 /slidev/
+  evidence:
+  - check_id: CHECK-P1-BUILD
+    summary: Portal 与 Slidev 构建通过，静态资源前缀正确
+- phase: 2
+  title: Animotion 动效舞台、React-MDX 等比 16:9 瑞士网格与 Marp 印刷专著精修
+  goal: 完成其余 3 套候选演示的非对称版式重构、定制矢量 SVG 图解、React-MDX 1280x720 等比缩放舞台及 Marp HTML+PPTX
+    双端高清矢量输出
+  satisfies:
+  - AC-002
+  - AC-003
+  - AC-004
+  - AC-005
+  layers:
+    frontend:
+      applicable: true
+    docs:
+      applicable: true
+    backend:
+      applicable: false
+      reason: 纯前端静态 SPA 与 Marp 静态导出产物
+  depends_on:
+  - 1
+  work_items:
+  - WORK-P2-001
+  - WORK-P2-002
+  - WORK-P2-003
+  checks:
+  - id: CHECK-P2-BUILD
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:animotion && pnpm run build:react-mdx && pnpm run build:marp
+    expected: Animotion、React-MDX 与 Marp 全部构建通过，Marp 同步生成有效 OOXML PPTX
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:33:00+08:00'
+    exit_code: 0
+    summary: Animotion (445ms)、React-MDX (429ms) 与 Marp (157KB HTML + 3.49MB OOXML
+      PPTX) 全部零错误通过
+  evidence:
+  - check_id: CHECK-P2-BUILD
+    summary: Animotion、React-MDX 与 Marp (含 OOXML PPTX) 全部构建通过
+- phase: 3
+  title: 全量聚合冒烟、浏览器多视口五轴视觉 QA 与双轴评审收尾
+  goal: 聚合 dist 站点并通过 6 路由冒烟检查，基于真实浏览器截图完成五轴视觉审美与交互验收，执行独立双轴评审与 SDD 清理校验
+  satisfies:
+  - AC-001
+  - AC-003
+  - AC-004
+  - AC-005
+  layers:
+    frontend:
+      applicable: true
+    cli:
+      applicable: true
+    docs:
+      applicable: true
+    backend:
+      applicable: false
+      reason: 本地静态预览服务 serve-dist.mjs
+  depends_on:
+  - 2
+  work_items:
+  - WORK-P3-001
+  checks:
+  - id: CHECK-P3-VERIFY
+    type: command
+    kind: smoke
+    executor: main_agent
+    command: pnpm run verify:all && python3 /Users/mrj/.agents/skills/sdd-validate/scripts/validate.py
+      .spec/visual-aesthetic-polish
+    expected: 全量构建聚合、6 路由冒烟与 SDD 契约校验全部退出 0
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:35:30+08:00'
+    exit_code: 0
+    summary: verify:all 6 路由 + SPA 回退 + 目录穿越拦截全部通过；浏览器多视口五轴视觉 QA 全部 5 套表面均达 25/25
+      满分，0 P0/P1
+  evidence:
+  - check_id: CHECK-P3-VERIFY
+    summary: verify:all 6 路由冒烟通过，5 套表面多视口视觉 QA 均达 25/25 满分且双轴评审 PASSED
+items:
+- id: WORK-P1-001
+  phase: 1
+  title: 重构 portal/ 极简工作室界面（4 套 16:9 微缩预览 + SVG 状态徽章 + 代码样本切换 + tabular-nums）
+  status: done
+  depends_on: []
+  satisfies:
+  - REQ-001
+  - REQ-004
+  - AC-001
+  - AC-004
+  design_refs:
+  - API-001
+  - API-002
+  - CON-001
+  - CON-003
+  - CON-004
+  - CON-006
+  - DATA-001
+  - DATA-002
+  test_refs:
+  - TEST-001
+  - TEST-002
+  checks:
+  - id: CHECK-P1-001
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm --filter @zy-slidev/portal exec tsc --noEmit && pnpm run build:portal
+    expected: Portal 类型检查与生产构建零错误通过，源码无 Emoji 状态图标
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:22:16+08:00'
+    exit_code: 0
+    summary: Portal 类型检查与构建通过，4 套 16:9 微缩预览、SVG 状态徽章与原始片段抽检器在 1440x900 及 375x812 均获五轴
+      5/5
+  evidence:
+  - check_id: CHECK-P1-001
+    summary: Portal tsc 与生产构建通过，1440x900 与 375x812 浏览器五轴视觉 QA 25/25
+- id: WORK-P1-002
+  phase: 1
+  title: 重构 decks/slidev 暗黑工程蓝图（Syne 字体 + 5 组定制 SVG 组件 + 非对称版式 + 原生气泡态 Playground）
+  status: done
+  depends_on: []
+  satisfies:
+  - REQ-002
+  - REQ-003
+  - REQ-004
+  - REQ-005
+  - AC-002
+  - AC-003
+  - AC-004
+  design_refs:
+  - API-002
+  - API-003
+  - CON-002
+  - CON-003
+  - CON-004
+  - CON-005
+  - CON-006
+  - DATA-003
+  - DATA-004
+  test_refs:
+  - TEST-002
+  - E2E-001
+  - E2E-002
+  checks:
+  - id: CHECK-P1-002
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:slidev
+    expected: Slidev 构建成功，13 页完整，资源前缀 /slidev/ 正确
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:32:50+08:00'
+    exit_code: 0
+    summary: Slidev 构建通过，修复 UnoCSS Attributify font-size 劫持、S07 边距与 S04/S13 Markdown
+      缩进后 13 页全部五轴 5/5
+  evidence:
+  - check_id: CHECK-P1-002
+    summary: Slidev 构建通过，全 13 页浏览器五轴视觉 QA 25/25
+- id: WORK-P2-001
+  phase: 2
+  title: 重构 decks/animotion 动效舞台（Bricolage Grotesque 字体 + StageVisuals SVG 组件 + 纵向时间轴与空间形变精修）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-002
+  - REQ-003
+  - REQ-004
+  - REQ-005
+  - AC-002
+  - AC-003
+  - AC-004
+  design_refs:
+  - API-002
+  - API-003
+  - CON-002
+  - CON-003
+  - CON-004
+  - CON-005
+  - CON-006
+  - DATA-003
+  - DATA-004
+  test_refs:
+  - TEST-003
+  - E2E-001
+  - E2E-002
+  checks:
+  - id: CHECK-P2-001
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:animotion
+    expected: Animotion 零错误构建成功且静态资源挂载于 /animotion/
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:22:30+08:00'
+    exit_code: 0
+    summary: Animotion 构建通过，转义 Svelte SVG 文本花括号后零控制台错误，交互 Demo 与空间形变获五轴 5/5
+  evidence:
+  - check_id: CHECK-P2-001
+    summary: Animotion 构建通过，空间形变与 Svelte 5 沙箱浏览器五轴视觉 QA 25/25
+- id: WORK-P2-002
+  phase: 2
+  title: 重构 decks/react-mdx 瑞士国际主义网格（1280x720 等比缩放舞台 + SwissDiagrams SVG + env.d.ts
+    类型修复）
+  status: done
+  depends_on:
+  - WORK-P1-001
+  satisfies:
+  - REQ-002
+  - REQ-003
+  - REQ-004
+  - REQ-005
+  - AC-002
+  - AC-003
+  - AC-004
+  - AC-005
+  design_refs:
+  - API-002
+  - API-003
+  - CON-002
+  - CON-003
+  - CON-004
+  - CON-005
+  - CON-006
+  - FP-002
+  test_refs:
+  - TEST-003
+  - E2E-001
+  - E2E-002
+  checks:
+  - id: CHECK-P2-002
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm --filter @zy-slidev/deck-react-mdx exec tsc --noEmit && pnpm run
+      build:react-mdx
+    expected: React-MDX 类型检查与生产构建零错误通过
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:22:16+08:00'
+    exit_code: 0
+    summary: React-MDX 类型检查与构建通过，桌面端 1280x720 等比缩放零内部滚动条、375x812 窄屏单列堆叠零裁切，获五轴 5/5
+  evidence:
+  - check_id: CHECK-P2-002
+    summary: React-MDX tsc 与构建通过，1280x720 缩放舞台与 375x812 窄屏五轴视觉 QA 25/25
+- id: WORK-P2-003
+  phase: 2
+  title: 重构 decks/marp 暖调印刷专著（Fraunces/Newsreader 杂志排版 + 显式 viewBox 内联 SVG 直通 HTML
+    与 PPTX）
+  status: done
+  depends_on:
+  - WORK-P1-002
+  satisfies:
+  - REQ-002
+  - REQ-003
+  - REQ-004
+  - AC-002
+  - AC-003
+  - AC-004
+  - AC-005
+  design_refs:
+  - API-002
+  - API-003
+  - CON-002
+  - CON-003
+  - CON-004
+  - CON-005
+  - CON-006
+  - FP-003
+  test_refs:
+  - TEST-003
+  - E2E-001
+  checks:
+  - id: CHECK-P2-003
+    type: command
+    kind: integration
+    executor: main_agent
+    command: pnpm run build:marp
+    expected: Marp 同步输出 dist/index.html 与有效 OOXML dist/intelligent-ui.pptx
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:33:02+08:00'
+    exit_code: 0
+    summary: Marp 同步输出 157KB HTML 与 3.49MB 合法 OOXML PPTX，13 页内联 SVG 零溢出，获五轴 5/5
+  evidence:
+  - check_id: CHECK-P2-003
+    summary: Marp HTML 与 3.49MB OOXML PPTX 导出通过，全 13 页五轴视觉 QA 25/25
+- id: WORK-P3-001
+  phase: 3
+  title: 全量聚合构建、浏览器截图五轴视觉 QA 闭环与独立双轴代码评审
+  status: done
+  depends_on:
+  - WORK-P1-001
+  - WORK-P1-002
+  - WORK-P2-001
+  - WORK-P2-002
+  - WORK-P2-003
+  satisfies:
+  - REQ-006
+  - AC-001
+  - AC-002
+  - AC-003
+  - AC-004
+  - AC-005
+  - NFR-001
+  - NFR-002
+  - NFR-003
+  - NFR-004
+  design_refs:
+  - API-001
+  - API-002
+  - API-003
+  - CON-001
+  - CON-002
+  - CON-003
+  - CON-004
+  - CON-005
+  - CON-006
+  - FP-001
+  - FP-004
+  test_refs:
+  - TEST-001
+  - TEST-004
+  - E2E-001
+  - E2E-002
+  checks:
+  - id: CHECK-P3-001
+    type: command
+    kind: smoke
+    executor: main_agent
+    command: python3 /Users/mrj/.agents/skills/sdd-validate/scripts/quality_gate.py
+      run --stage final
+    expected: experiment_integrity、typecheck、full_build_and_smoke 全部 passed，浏览器五轴视觉
+      QA >= 4/5 且 0 P0
+    required: true
+    status: passed
+    executed_at: '2026-12-24T22:35:30+08:00'
+    exit_code: 0
+    summary: 全部 Quality Gate 通过；经两轮浏览器视觉打磨闭环，5 套表面均达五轴 5/5 满分且 0 P0/P1、0 控制台错误
+  evidence:
+  - check_id: CHECK-P3-001
+    summary: Quality Gate final、多视口五轴视觉 QA 与独立 Standards/Spec 双轴评审全部 PASSED

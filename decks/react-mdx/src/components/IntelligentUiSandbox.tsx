@@ -44,7 +44,7 @@ export function IntelligentUiSandbox() {
     const breeze = slice.some((r) => r.sfCond.includes('Fog') || r.sfCond.includes('Breezy'))
     return [
       { id: 'tops', label: `透气上衣 × ${days}`, hi: false },
-      { id: 'layer', label: breeze ? '防风薄外套（旧金山海风/雾）' : '轻薄针织衫', hi: breeze },
+      { id: 'layer', label: breeze ? '防风薄外套（SF 海雾）' : '轻薄针织衫', hi: breeze },
       { id: 'rain', label: rain ? '折叠伞（东京周三小雨）' : '太阳镜', hi: rain },
       { id: 'shoes', label: days >= 4 ? '步行鞋 + 备用袜 × 4' : '轻量运动鞋', hi: false },
     ]
@@ -61,105 +61,167 @@ export function IntelligentUiSandbox() {
         }
         return Math.min(100, p + 8)
       })
-    }, 90)
+    }, 85)
   }
 
-  useEffect(() => () => { if (timerRef.current) window.clearInterval(timerRef.current) }, [])
+  useEffect(
+    () => () => {
+      if (timerRef.current) window.clearInterval(timerRef.current)
+    },
+    []
+  )
 
-  const visibleCode = sourceSnippet.slice(0, Math.max(12, Math.floor((sourceSnippet.length * progress) / 100)))
+  const visibleCode = sourceSnippet.slice(
+    0,
+    Math.max(12, Math.floor((sourceSnippet.length * progress) / 100))
+  )
 
   return (
-    <div className="grid grid-cols-12 gap-4 mt-2">
-      <div className="col-span-5 rounded-xl border border-[#d6d3cb] bg-[#f7f6f2] p-4 flex flex-col justify-between">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-2 tabular">
+      <div className="md:col-span-5 rounded-lg border border-[#d6d3cb] bg-[#f5f3ec] p-3.5 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="mono text-[10.5px] font-bold uppercase tracking-wider text-[#1d4ed8]">MDX / JSX Stream</span>
+            <span className="mono text-[10.5px] font-bold uppercase tracking-wider text-[#1e40af]">
+              MDX / JSX Stream
+            </span>
             <button
+              type="button"
               onClick={replay}
-              className="mono text-[11px] px-2.5 py-0.5 rounded bg-[#141413] text-white cursor-pointer hover:bg-[#1d4ed8]"
+              className="inline-flex items-center gap-1.5 mono text-[11px] px-2.5 py-0.5 rounded bg-[#121211] text-white cursor-pointer hover:bg-[#1e40af] whitespace-nowrap"
             >
-              {progress < 100 ? `Compiling ${progress}%` : '▶ 回放流式输出'}
+              <svg className="w-2.5 h-2.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="4,3 13,8 4,13" />
+              </svg>
+              <span>{progress < 100 ? `Compiling ${progress}%` : '回放流式输出'}</span>
             </button>
           </div>
-          <pre className="!m-0 !text-[10.5px] whitespace-pre-wrap">{visibleCode}{progress < 100 ? '▍' : ''}</pre>
+          <pre className="!m-0 !text-[10.5px] !p-3 whitespace-pre-wrap">
+            {visibleCode}
+            {progress < 100 ? '▍' : ''}
+          </pre>
         </div>
-        <div className="mt-3">
-          <div className="flex justify-between mono text-[10px] text-[#5f5e59] mb-1">
-            <span>React Local State Runtime</span>
+        <div className="mt-2.5">
+          <div className="flex justify-between mono text-[10px] text-[#57534e] mb-1">
+            <span>React Local State Sandbox</span>
             <span>{progress}% · 0 LLM Calls</span>
           </div>
-          <div className="h-1.5 rounded-full bg-[#e5e2da] overflow-hidden">
-            <div className="h-full bg-[#1d4ed8] transition-all duration-100" style={{ width: `${progress}%` }} />
+          <div className="h-1.5 rounded-full bg-[#dedad0] overflow-hidden">
+            <div
+              className="h-full bg-[#1e40af] transition-all duration-100"
+              style={{ width: `${progress}%` }}
+            />
           </div>
         </div>
       </div>
 
-      <div className="col-span-7 rounded-xl border-2 border-[#141413] bg-white p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e5e2da]">
+      <div className="md:col-span-7 rounded-lg border border-[#121211] bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#e5e2da]">
           <div>
-            <div className="font-bold text-sm text-[#141413]">Tokyo vs. San Francisco</div>
-            <div className="mono text-[11px] font-semibold text-[#dc2626]">Tokyo avg {avgDiff} warmer ({days} days)</div>
+            <div className="font-bold text-sm text-[#121211]">Tokyo vs. San Francisco</div>
+            <div className="mono text-[11px] font-semibold text-[#1e40af]">
+              Tokyo avg {avgDiff} warmer ({days}-day window)
+            </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="inline-flex border border-[#141413] rounded overflow-hidden mono text-xs">
+            <div className="inline-flex border border-[#121211] rounded overflow-hidden mono text-xs">
               <button
+                type="button"
                 onClick={() => setUnit('C')}
-                className={`px-2.5 py-0.5 cursor-pointer ${unit === 'C' ? 'bg-[#141413] text-white font-bold' : 'bg-white text-[#141413]'}`}
-              >°C</button>
+                className={`px-2.5 py-0.5 cursor-pointer ${
+                  unit === 'C' ? 'bg-[#121211] text-white font-bold' : 'bg-white text-[#121211]'
+                }`}
+              >
+                °C
+              </button>
               <button
+                type="button"
                 onClick={() => setUnit('F')}
-                className={`px-2.5 py-0.5 cursor-pointer ${unit === 'F' ? 'bg-[#141413] text-white font-bold' : 'bg-white text-[#141413]'}`}
-              >°F</button>
+                className={`px-2.5 py-0.5 cursor-pointer ${
+                  unit === 'F' ? 'bg-[#121211] text-white font-bold' : 'bg-white text-[#121211]'
+                }`}
+              >
+                °F
+              </button>
             </div>
             <label className="flex items-center gap-1.5 mono text-xs font-semibold">
-              <span>{days}d</span>
-              <input type="range" min={1} max={5} value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-20 accent-[#1d4ed8]" />
+              <span className="w-5 text-right">{days}d</span>
+              <input
+                type="range"
+                min={1}
+                max={5}
+                value={days}
+                onChange={(e) => setDays(Number(e.target.value))}
+                className="w-20 accent-[#1e40af]"
+              />
             </label>
           </div>
         </div>
 
-        <table className="!text-xs mb-3">
-          <thead>
-            <tr><th>Day</th><th>Tokyo</th><th>San Francisco</th><th>Diff</th></tr>
-          </thead>
-          <tbody>
-            {slice.map((r) => (
-              <tr key={r.day}>
-                <td className="mono font-semibold">{r.day}</td>
-                <td><strong className="text-[#dc2626]">{fmt(r.tkHi)}</strong> / {fmt(r.tkLo)} <span className="text-[#78716c]">({r.tkCond})</span></td>
-                <td><strong className="text-[#1d4ed8]">{fmt(r.sfHi)}</strong> / {fmt(r.sfLo)} <span className="text-[#78716c]">({r.sfCond})</span></td>
-                <td className="mono text-[#047857] font-semibold">+{unit === 'C' ? r.tkHi - r.sfHi : Math.round(((r.tkHi - r.sfHi) * 9) / 5)}°{unit}</td>
+        <div className="overflow-x-auto">
+          <table className="!text-xs mb-2.5">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Tokyo</th>
+                <th>San Francisco</th>
+                <th>Hi Δ</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {slice.map((r) => (
+                <tr key={r.day}>
+                  <td className="mono font-semibold !py-1.5">{r.day}</td>
+                  <td className="!py-1.5">
+                    <strong className="text-[#121211]">{fmt(r.tkHi)}</strong> / {fmt(r.tkLo)}{' '}
+                    <span className="text-[#57534e]">({r.tkCond})</span>
+                  </td>
+                  <td className="!py-1.5">
+                    <strong className="text-[#1e40af]">{fmt(r.sfHi)}</strong> / {fmt(r.sfLo)}{' '}
+                    <span className="text-[#57534e]">({r.sfCond})</span>
+                  </td>
+                  <td className="mono text-[#047857] font-semibold !py-1.5">
+                    +{unit === 'C' ? r.tkHi - r.sfHi : Math.round(((r.tkHi - r.sfHi) * 9) / 5)}°{unit}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-        <div className="grid grid-cols-12 gap-3 items-center">
-          <div className="col-span-8 flex flex-wrap gap-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div className="md:col-span-8 flex flex-wrap gap-1.5">
             {packing.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
-                className={`px-2 py-1 rounded border text-[11px] cursor-pointer transition ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-[11px] cursor-pointer transition ${
                   checked[item.id]
-                    ? 'bg-emerald-50 border-emerald-500 text-emerald-800 line-through'
+                    ? 'bg-emerald-50 border-emerald-600 text-emerald-900 line-through'
                     : item.hi
-                      ? 'bg-amber-50 border-amber-500 text-amber-900'
-                      : 'bg-[#f7f6f2] border-[#d6d3cb] text-[#292524]'
+                      ? 'bg-blue-50 border-[#1e40af] text-[#1e3a8a]'
+                      : 'bg-[#f5f3ec] border-[#d6d3cb] text-[#292524]'
                 }`}
               >
-                {checked[item.id] ? '✓ ' : '○ '}{item.label}
+                <svg className="w-3 h-3 shrink-0" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.3" />
+                  {checked[item.id] && (
+                    <path d="M4.5 7.2L6.3 9L9.6 5.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  )}
+                </svg>
+                <span>{item.label}</span>
               </button>
             ))}
           </div>
-          <div className="col-span-4 rounded-lg border border-[#141413] bg-[#f7f6f2] p-2.5 flex items-center justify-between">
+          <div className="md:col-span-4 rounded-lg border border-[#121211] bg-[#f5f3ec] p-2 flex items-center justify-between gap-2">
             <div>
-              <div className="mono text-[10px] text-[#5f5e59]">Cookie Stand</div>
+              <div className="mono text-[10px] text-[#57534e]">Cookie Stand</div>
               <div className="mono text-sm font-bold">${cookies * 2}</div>
             </div>
             <button
+              type="button"
               onClick={() => setCookies((c) => c + 1)}
-              className="px-2.5 py-1 rounded bg-[#dc2626] text-white font-bold text-[11px] cursor-pointer hover:bg-red-700"
+              className="px-2.5 py-1 rounded bg-[#1e40af] text-white font-bold text-[11px] cursor-pointer hover:bg-blue-800 whitespace-nowrap"
             >
               Sell ({cookies})
             </button>

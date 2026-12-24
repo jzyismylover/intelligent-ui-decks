@@ -1,0 +1,82 @@
+schema_version: 1
+change:
+  id: visual-aesthetic-polish
+  title: 四框架技术分享 PPT 与对比门户视觉审美深度精修
+lifecycle:
+  status: verifying
+  current_phase: 3
+  archive_ready: false
+mode:
+  level: standard
+compatibility:
+  format: v1
+execution:
+  mode: autopilot
+  workspace_isolation: in_place
+  status: awaiting_review
+  context_policy: fresh_worker
+  authorization:
+    source: user_message
+    summary: 用户确认新建关联变更 visual-aesthetic-polish（follows intelligent-ui-decks），保持 13
+      页结构不变，对 4 套 PPT + 对比门户全量开展版式去模板化、定制 SVG 架构/数据图解、字体色彩与 16:9 舞台精修，并全自动推进至浏览器视觉
+      QA 与本地 Commit
+    phases:
+    - 1
+    - 2
+    - 3
+    work_items:
+    - WORK-P1-001
+    - WORK-P1-002
+    - WORK-P2-001
+    - WORK-P2-002
+    - WORK-P2-003
+    - WORK-P3-001
+    plan_version: roadmap@0.1
+    authorized_at: '2026-12-24T21:38:30+08:00'
+  stop_conditions:
+  - 授权范围内已无可运行项，剩余项均已终态或受阻
+  - 必需构建、冒烟校验或浏览器视觉 QA 失败两次且无法在当前契约内修复
+  max_repair_attempts: 2
+  compacted_at: '2026-12-24T22:44:19+08:00'
+artifacts:
+  spec:
+    path: 01_spec.md
+    version: '0.1'
+    status: frozen
+    based_on: []
+  design:
+    path: 02_design.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - spec@0.1
+  tests:
+    path: 03_tests.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - spec@0.1
+    - design@0.1
+  roadmap:
+    path: 04_roadmap.md
+    version: '0.1'
+    status: frozen
+    based_on:
+    - design@0.1
+    - tests@0.1
+  readme:
+    path: README.md
+    version: '0.1'
+    status: active
+    based_on:
+    - roadmap@0.1
+lineage:
+  relation: follows
+  target: intelligent-ui-decks
+review:
+  status: awaiting_confirmation
+  decision: pending
+  report_markdown: reviews/final-review.md
+next_action:
+  type: ask_user
+  reason: 请用户使用 pnpm preview 体验视觉精修后的四套 PPT 与对比门户，并确认是否归档至 specs/

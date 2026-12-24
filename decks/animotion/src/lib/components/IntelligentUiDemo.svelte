@@ -29,7 +29,7 @@
     const breeze = slice.some((r) => r.sfCond.includes('Fog') || r.sfCond.includes('Breezy'))
     return [
       { id: 'tops', text: `透气上衣 × ${days}`, hi: false },
-      { id: 'jacket', text: breeze ? '防风薄外套（旧金山海风/雾）' : '轻薄针织衫', hi: breeze },
+      { id: 'jacket', text: breeze ? '防风薄外套（SF 海雾）' : '轻薄针织衫', hi: breeze },
       { id: 'umbrella', text: rain ? '折叠伞（东京周三小雨）' : '太阳镜', hi: rain },
       { id: 'shoes', text: days >= 4 ? '步行鞋 + 备用袜 × 4' : '轻量运动鞋', hi: false },
     ]
@@ -66,73 +66,82 @@ const [n, setN] = useState(10);
   })
 </script>
 
-<div class="grid grid-cols-12 gap-4 mt-3 text-left">
+<div class="grid grid-cols-12 gap-4 mt-2.5 text-left tabular">
   <div class="col-span-5 kinetic-card p-4 flex flex-col justify-between">
     <div>
       <div class="flex items-center justify-between mb-2">
-        <span class="mono text-[11px] text-violet-300 uppercase tracking-wider">Streaming Source</span>
+        <span class="mono text-[11px] text-indigo-300 uppercase tracking-wider">Streaming Source</span>
         <button
-          class="mono text-[11px] px-2.5 py-1 rounded-md bg-violet-500/25 border border-violet-400/50 text-violet-100 hover:bg-violet-500/40 cursor-pointer"
+          type="button"
+          class="inline-flex items-center gap-1.5 mono text-[11px] px-2.5 py-1 rounded-md bg-indigo-500/20 border border-indigo-400/50 text-indigo-100 hover:bg-indigo-500/35 cursor-pointer whitespace-nowrap"
           onclick={replay}
         >
-          {progress < 100 ? `Compiling ${progress}%` : '▶ Replay'}
+          <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <polygon points="4,3 13,8 4,13" />
+          </svg>
+          <span>{progress < 100 ? `Compiling ${progress}%` : 'Replay Stream'}</span>
         </button>
       </div>
-      <pre class="mono text-[11px] leading-relaxed bg-[#060814] border border-white/10 rounded-lg p-3 text-cyan-100 whitespace-pre-wrap m-0">{visible}{#if progress < 100}<span class="inline-block w-1.5 h-3 bg-cyan-400 ml-0.5 animate-pulse"></span>{/if}</pre>
+      <pre class="mono text-[11px] leading-relaxed bg-[#050712] border border-indigo-200/12 rounded-lg p-3 text-indigo-100 whitespace-pre-wrap m-0">{visible}{#if progress < 100}<span class="inline-block w-1.5 h-3 bg-indigo-400 ml-0.5 animate-pulse"></span>{/if}</pre>
     </div>
     <div class="mt-3">
       <div class="flex justify-between mono text-[10px] text-slate-400 mb-1">
         <span>Svelte 5 Runes Sandbox</span>
-        <span>{progress}% ready</span>
+        <span>{progress}% · 0 LLM Calls</span>
       </div>
       <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
         <div
-          class="h-full bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 transition-all duration-100"
+          class="h-full bg-indigo-400 transition-all duration-100"
           style={`width:${progress}%`}
         ></div>
       </div>
     </div>
   </div>
 
-  <div class="col-span-7 kinetic-card p-4 border-cyan-400/35">
-    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10">
+  <div class="col-span-7 kinetic-card-accent p-4">
+    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-indigo-200/14">
       <div>
-        <div class="text-base font-bold text-white">Tokyo vs. San Francisco</div>
-        <div class="mono text-xs text-amber-300">Tokyo avg {avgDiff} warmer · {days} days</div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <span class="text-base font-bold text-white">Tokyo vs. San Francisco</span>
+        </div>
+        <div class="mono text-xs text-indigo-200 mt-0.5">Tokyo avg {avgDiff} warmer · {days} days</div>
       </div>
       <div class="flex items-center gap-3">
-        <div class="inline-flex rounded-lg bg-slate-950 border border-white/15 p-0.5 mono text-xs">
+        <div class="inline-flex rounded-lg bg-[#050712] border border-indigo-200/20 p-0.5 mono text-xs">
           <button
-            class={`px-2.5 py-0.5 rounded cursor-pointer ${unit === 'C' ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-300'}`}
+            type="button"
+            class={`px-2.5 py-0.5 rounded cursor-pointer ${unit === 'C' ? 'bg-indigo-400 text-slate-950 font-bold' : 'text-slate-300'}`}
             onclick={() => (unit = 'C')}
           >°C</button>
           <button
-            class={`px-2.5 py-0.5 rounded cursor-pointer ${unit === 'F' ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-300'}`}
+            type="button"
+            class={`px-2.5 py-0.5 rounded cursor-pointer ${unit === 'F' ? 'bg-indigo-400 text-slate-950 font-bold' : 'text-slate-300'}`}
             onclick={() => (unit = 'F')}
           >°F</button>
         </div>
         <label class="flex items-center gap-1.5 mono text-xs text-slate-300">
-          <span>{days}d</span>
-          <input type="range" min="1" max="5" bind:value={days} class="w-20 accent-violet-400" />
+          <span class="w-5 text-right">{days}d</span>
+          <input type="range" min="1" max="5" bind:value={days} class="w-20 accent-indigo-400" />
         </label>
       </div>
     </div>
 
     <table class="w-full text-xs border-collapse mb-3">
       <thead>
-        <tr class="text-slate-400 border-b border-white/15 mono text-[10.5px]">
+        <tr class="text-slate-400 border-b border-indigo-200/15 mono text-[10.5px]">
           <th class="text-left py-1.5">Day</th>
           <th class="text-left py-1.5">Tokyo</th>
           <th class="text-left py-1.5">San Francisco</th>
-          <th class="text-right py-1.5">Diff</th>
+          <th class="text-right py-1.5">Hi Δ</th>
         </tr>
       </thead>
       <tbody>
         {#each slice as r (r.day)}
-          <tr class="border-b border-white/10">
+          <tr class="border-b border-white/8">
             <td class="py-1.5 mono text-slate-300">{r.day}</td>
-            <td class="py-1.5"><span class="text-amber-300 font-semibold">{fmt(r.tkHi)}</span> / {fmt(r.tkLo)} <span class="text-slate-400">{r.tkCond}</span></td>
-            <td class="py-1.5"><span class="text-cyan-300 font-semibold">{fmt(r.sfHi)}</span> / {fmt(r.sfLo)} <span class="text-slate-400">{r.sfCond}</span></td>
+            <td class="py-1.5"><span class="text-white font-semibold">{fmt(r.tkHi)}</span> / {fmt(r.tkLo)} <span class="text-slate-400">{r.tkCond}</span></td>
+            <td class="py-1.5"><span class="text-indigo-200 font-semibold">{fmt(r.sfHi)}</span> / {fmt(r.sfLo)} <span class="text-slate-400">{r.sfCond}</span></td>
             <td class="py-1.5 text-right mono text-emerald-300">+{unit === 'C' ? r.tkHi - r.sfHi : Math.round(((r.tkHi - r.sfHi) * 9) / 5)}°{unit}</td>
           </tr>
         {/each}
@@ -143,26 +152,34 @@ const [n, setN] = useState(10);
       <div class="col-span-8 flex flex-wrap gap-1.5">
         {#each packing as p (p.id)}
           <button
-            class={`px-2 py-1 rounded-md border text-[11px] cursor-pointer transition ${
+            type="button"
+            class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] cursor-pointer transition ${
               checked[p.id]
                 ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200 line-through'
                 : p.hi
-                  ? 'bg-amber-500/15 border-amber-400/40 text-amber-200'
+                  ? 'bg-indigo-500/20 border-indigo-400/45 text-indigo-100'
                   : 'bg-white/5 border-white/15 text-slate-200'
             }`}
             onclick={() => (checked[p.id] = !checked[p.id])}
           >
-            {checked[p.id] ? '✓ ' : '○ '}{p.text}
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3" />
+              {#if checked[p.id]}
+                <path d="M4.5 7.2L6.3 9L9.6 5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              {/if}
+            </svg>
+            <span>{p.text}</span>
           </button>
         {/each}
       </div>
-      <div class="col-span-4 rounded-xl bg-slate-950/90 border border-violet-400/30 p-2.5 flex items-center justify-between">
+      <div class="col-span-4 rounded-xl bg-[#050712] border border-indigo-300/25 p-2.5 flex items-center justify-between">
         <div>
           <div class="mono text-[10px] text-slate-400">Cookie Stand</div>
           <div class="mono text-sm font-bold text-white">${cookies * 2}</div>
         </div>
         <button
-          class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer hover:bg-amber-300"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-indigo-400 text-slate-950 font-bold text-xs cursor-pointer hover:bg-indigo-300 whitespace-nowrap"
           onclick={() => cookies++}
         >Sell ({cookies})</button>
       </div>

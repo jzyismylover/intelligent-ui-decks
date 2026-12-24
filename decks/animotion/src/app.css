@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "reveal.js/reveal.css";
 
 :root {
-  --kinetic-bg: #080914;
-  --kinetic-accent: #a78bfa;
-  --kinetic-cyan: #22d3ee;
-  --kinetic-amber: #fbbf24;
-  --kinetic-emerald: #34d399;
+  --kinetic-bg: #070812;
+  --kinetic-surface: rgba(16, 19, 38, 0.82);
+  --kinetic-iris: #818cf8;
+  --kinetic-iris-light: #c7d2fe;
 }
 
 html,
@@ -18,12 +17,19 @@ body,
   margin: 0;
   overflow: hidden;
   background: var(--kinetic-bg);
-  font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .reveal {
   color: #f8fafc;
-  font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+.reveal h1,
+.reveal h2 {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .reveal .slides {
@@ -32,7 +38,7 @@ body,
 
 .reveal .slides section {
   height: 100%;
-  padding: 2.2rem 3.2rem;
+  padding: 2rem 3.2rem;
   box-sizing: border-box;
   display: flex !important;
   flex-direction: column;
@@ -44,8 +50,14 @@ body,
 }
 
 .reveal code,
-.reveal pre {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+.reveal pre,
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+.tabular,
+.reveal table {
+  font-variant-numeric: tabular-nums;
 }
 
 .stage-bg {
@@ -53,9 +65,8 @@ body,
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.22), transparent 38%),
-    radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.18), transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9), #060711 100%);
+    radial-gradient(ellipse 68% 48% at 20% 12%, rgba(129, 140, 248, 0.18), transparent 62%),
+    radial-gradient(circle at 50% 50%, #0b0d1d 0%, #060710 100%);
   z-index: 0;
 }
 
@@ -64,44 +75,90 @@ body,
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(165, 180, 252, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 180, 252, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 72% at 50% 50%, #000 32%, transparent 100%);
   z-index: 0;
 }
 
 .reveal .progress {
   height: 3px;
-  background: rgba(148, 163, 184, 0.15);
-  color: #22d3ee;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--kinetic-iris);
 }
 
 .reveal .controls {
-  color: #a78bfa;
+  color: var(--kinetic-iris);
 }
 
 .kinetic-card {
-  border-radius: 16px;
-  border: 1px solid rgba(167, 139, 250, 0.22);
-  background: rgba(15, 23, 42, 0.62);
+  border-radius: 14px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: var(--kinetic-surface);
   backdrop-filter: blur(12px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.36);
 }
 
-.mono {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+.kinetic-card-accent {
+  border-radius: 14px;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: rgba(129, 140, 248, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.kinetic-portal-pill {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(165, 180, 252, 0.24);
+  background: rgba(11, 13, 29, 0.85);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.kinetic-portal-pill:hover {
+  border-color: #818cf8;
+  color: #ffffff;
 }
 
 .reveal .slide-number {
   font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #94a3b8;
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(11, 13, 29, 0.82);
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  border: 1px solid rgba(165, 180, 252, 0.2);
   left: 20px;
   right: auto;
   bottom: 18px;
+}
+
+.reveal a:focus-visible,
+.reveal button:focus-visible,
+.reveal input:focus-visible,
+.kinetic-portal-pill:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

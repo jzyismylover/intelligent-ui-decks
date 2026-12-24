@@ -9,19 +9,33 @@ aspectRatio: 16/9
 colorSchema: dark
 ---
 
-<div class="h-full flex flex-col justify-center">
-  <div class="flex items-center gap-3 mb-5">
-    <span class="pill-cyan">OPENAI ENGINEERING · DEC 2026</span>
-    <span class="pill-amber">SLIDEV · VUE 3 + UNOCSS</span>
+<div class="h-full flex flex-col justify-between py-2">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="bp-kicker">OPENAI ENGINEERING · DEC 2026</span>
+      <span class="bp-chip">SLIDEV · OBSIDIAN BLUEPRINT</span>
+    </div>
+    <a href="/" class="portal-nav-link">← 对比门户</a>
   </div>
-  <h1 class="!text-5xl mb-4">How OpenAI Built<br/>Intelligent UI in ChatGPT</h1>
-  <p class="text-xl text-slate-300 max-w-3xl leading-relaxed">
-    当 LLM 的回答不再止于 Markdown：从流式文本到原生可交互界面的架构拆解，附本地 <code class="text-cyan-300">Codex CLI</code> 四态实测对比。
-  </p>
-  <div class="mt-10 flex items-center gap-8 text-xs font-mono text-slate-400">
-    <div>① Intelligent UI 是什么</div>
-    <div>② 回答如何变成可交互 UI</div>
-    <div>③ 对比 Markdown / HTML / 预置卡片</div>
+
+  <div class="grid grid-cols-12 gap-7 items-center my-auto">
+    <div class="col-span-7">
+      <h1 class="!text-[2.85rem] mb-4">
+        How OpenAI Built<br />
+        <span class="text-sky-300">Intelligent UI</span> in ChatGPT
+      </h1>
+      <p class="text-base text-slate-300 leading-relaxed max-w-xl m-0">
+        当 LLM 的回答不再止于静态 Markdown：从流式文本到平台原生可交互微界面的全栈工程拆解，附本地 <code class="text-sky-300">Codex CLI</code> 四态真实基准实验。
+      </p>
+      <div class="mt-7 pt-4 border-t border-slate-400/18 grid grid-cols-3 gap-4 text-xs font-mono text-slate-400 tabular">
+        <div><strong class="text-sky-300 block mb-0.5">01 · PARADIGM</strong>Content + Interface</div>
+        <div><strong class="text-sky-300 block mb-0.5">02 · PIPELINE</strong>AST → Sandbox → Native</div>
+        <div><strong class="text-sky-300 block mb-0.5">03 · BENCHMARK</strong>-30.2% vs Raw HTML</div>
+      </div>
+    </div>
+    <div class="col-span-5">
+      <VisualSchematics variant="cover" />
+    </div>
   </div>
 </div>
 
@@ -31,38 +45,51 @@ colorSchema: dark
 
 ---
 
-<div class="mb-6">
-  <span class="pill-cyan mb-2">00 · AGENDA</span>
-  <h2 class="!text-3xl">今天要讲清的三件事</h2>
+<div class="flex items-center justify-between mb-5">
+  <div>
+    <span class="bp-kicker mb-2">00 · ARCHITECTURAL AGENDA</span>
+    <h2 class="!text-3xl m-0">今天要讲清的三件事</h2>
+  </div>
+  <a href="/" class="portal-nav-link">← 对比门户</a>
 </div>
 
-<div class="grid grid-cols-3 gap-5 mt-4">
-  <div class="glass-card p-6 border-cyan-400/25">
-    <div class="text-3xl font-mono font-bold text-cyan-300 mb-3">01</div>
-    <div class="text-lg font-bold text-white mb-2">Intelligent UI 是什么</div>
-    <p class="text-sm text-slate-300 leading-relaxed">
-      为什么 AI 的回答开始同时包含 Content + Interface？模型如何按需决定输出文本还是微应用？
-    </p>
+<div class="grid grid-cols-12 gap-7 items-stretch mt-2">
+  <div class="col-span-4 bp-panel-accent p-5 flex flex-col justify-between">
+    <div>
+      <div class="text-xs font-mono text-sky-300 uppercase tracking-wider mb-2">Core Thesis</div>
+      <p class="text-base font-semibold text-white leading-snug m-0 mb-3">
+        不是在对话框里“塞一个网页”，而是在表达力、Token 效率、流式速度与移动端原生手感之间拿到工程最优解。
+      </p>
+    </div>
+    <div class="text-[11px] font-mono text-slate-400 pt-3 border-t border-slate-400/20 space-y-1 tabular">
+      <div>信源：Andrew Chen &amp; Ethan Kay</div>
+      <div class="text-sky-300">实测：codex-261221172020-b2ab1e</div>
+    </div>
   </div>
-  <div class="glass-card p-6 border-amber-400/25">
-    <div class="text-3xl font-mono font-bold text-amber-300 mb-3">02</div>
-    <div class="text-lg font-bold text-white mb-2">从输出到可交互界面</div>
-    <p class="text-sm text-slate-300 leading-relaxed">
-      Markdown+JSX 混合格式、服务端流式编译器、客户端沙箱、平台原生渲染器与 Codex 降本实战。
-    </p>
-  </div>
-  <div class="glass-card p-6 border-emerald-400/25">
-    <div class="text-3xl font-mono font-bold text-emerald-300 mb-3">03</div>
-    <div class="text-lg font-bold text-white mb-2">相对旧方案好在哪里</div>
-    <p class="text-sm text-slate-300 leading-relaxed">
-      横评 Markdown、Raw HTML 与预置卡片，并用本机 <code>cospan → codex</code> 真实产出与交互复现说话。
-    </p>
-  </div>
-</div>
 
-<div class="mt-7 glass-card px-5 py-3 flex items-center justify-between text-xs font-mono text-slate-300">
-  <span>一手信源：openai.com/index/how-we-built-intelligent-ui (Andrew Chen & Ethan Kay)</span>
-  <span class="text-cyan-300">实测 Job：codex-261221172020-b2ab1e</span>
+  <div class="col-span-8 flex flex-col justify-between bp-panel divide-y divide-slate-400/14">
+    <div class="p-4.5 flex items-start gap-5">
+      <span class="font-mono text-2xl font-bold text-sky-300 tabular shrink-0">01</span>
+      <div>
+        <div class="text-base font-bold text-white mb-1">Intelligent UI 是什么：Content + Interface 一体化</div>
+        <p class="text-xs text-slate-300 leading-relaxed m-0">模型为何以及如何按需判断（Judgment）：简单问答继续写 Markdown，对比、测算、配置任务自动合成内联微应用。</p>
+      </div>
+    </div>
+    <div class="p-4.5 flex items-start gap-5">
+      <span class="font-mono text-2xl font-bold text-sky-300 tabular shrink-0">02</span>
+      <div>
+        <div class="text-base font-bold text-white mb-1">从模型输出到原生可交互界面：四阶段端到端流水线</div>
+        <p class="text-xs text-slate-300 leading-relaxed m-0">受限 MDX/JSX 格式、服务端增量 AST 编译器、端侧隔离沙箱、平台原生渲染器，以及用 Codex 将 CPU 压回个位数的实战。</p>
+      </div>
+    </div>
+    <div class="p-4.5 flex items-start gap-5">
+      <span class="font-mono text-2xl font-bold text-sky-300 tabular shrink-0">03</span>
+      <div>
+        <div class="text-base font-bold text-white mb-1">相对传统方案好在哪里：四维横评与本地 Codex CLI 实测</div>
+        <p class="text-xs text-slate-300 leading-relaxed m-0">正面对比 Markdown、预置卡片 JSON 与 Raw HTML，用真实生成的字符/Token 数据、源码形变与实时 Playground 验证。</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!--
@@ -72,29 +99,39 @@ colorSchema: dark
 ---
 
 <div class="mb-4">
-  <span class="pill-cyan mb-2">PART 1 · DEFINITION</span>
-  <h2 class="!text-3xl">Intelligent UI 是什么？</h2>
+  <span class="bp-kicker mb-1.5">PART 1 · DEFINITION</span>
+  <h2 class="!text-3xl m-0">Intelligent UI 是什么？</h2>
 </div>
 
-<p class="text-lg text-slate-200 max-w-4xl leading-relaxed mb-5">
-  它让模型在单条回答中<strong class="text-cyan-300">按需决定</strong>：简单解释继续输出 Markdown；面对对比、测算、筛选与配置任务时，直接生成任务专属的<strong class="text-amber-300">原生交互微界面</strong>。
-</p>
-
-<div class="grid grid-cols-3 gap-4">
-  <div class="glass-card p-5">
-    <div class="text-cyan-300 font-mono text-xs mb-2">CONTENT + INTERFACE</div>
-    <div class="font-bold text-white mb-1.5">表达与界面一体化</div>
-    <p class="text-xs text-slate-300 leading-relaxed">不仅决定“回答什么”，还根据问题语境组合图表、滑块、并排对比和动态清单。</p>
+<div class="grid grid-cols-12 gap-6 items-center mt-3">
+  <div class="col-span-6">
+    <VisualSchematics variant="anatomy" />
   </div>
-  <div class="glass-card p-5">
-    <div class="text-amber-300 font-mono text-xs mb-2">MODEL JUDGMENT</div>
-    <div class="font-bold text-white mb-1.5">按需触发而非堆砌</div>
-    <p class="text-xs text-slate-300 leading-relaxed">并非每条回答都强塞卡片；保持聊天的高信噪比是后训练的核心判断力目标。</p>
-  </div>
-  <div class="glass-card p-5">
-    <div class="text-emerald-300 font-mono text-xs mb-2">INLINE & NATIVE</div>
-    <div class="font-bold text-white mb-1.5">内联且平台原生</div>
-    <p class="text-xs text-slate-300 leading-relaxed">直接嵌在对话气泡中，共享设计系统默认值，在 Web / iOS / Android 均保持原生手感。</p>
+  <div class="col-span-6 space-y-3.5">
+    <p class="text-sm text-slate-200 leading-relaxed m-0 pb-2 border-b border-slate-400/15">
+      让模型在单条回答中<strong class="text-sky-300">按需决策</strong>：简单解释保持纯文本阅读节奏；面对比较、测算、筛选、配置任务时，直接合成任务专属的原生交互微界面。
+    </p>
+    <div class="flex items-start gap-3">
+      <span class="w-6 h-6 rounded-md bg-sky-400/15 border border-sky-400/35 text-sky-300 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+      <div>
+        <div class="text-sm font-bold text-white">Content + Interface 一体</div>
+        <p class="text-xs text-slate-300 m-0 mt-0.5">不仅决定“说什么”，还根据问题语境组合滑块、表格、并排对比与动态清单。</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-6 h-6 rounded-md bg-sky-400/15 border border-sky-400/35 text-sky-300 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+      <div>
+        <div class="text-sm font-bold text-white">按需触发的判断力（Model Judgment）</div>
+        <p class="text-xs text-slate-300 m-0 mt-0.5">拒绝每条回答都硬塞卡片，保持聊天界面高信噪比是后训练的核心目标。</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-6 h-6 rounded-md bg-sky-400/15 border border-sky-400/35 text-sky-300 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+      <div>
+        <div class="text-sm font-bold text-white">内联气泡且跨端原生</div>
+        <p class="text-xs text-slate-300 m-0 mt-0.5">直接嵌入对话流，托管视觉默认值，在 Web / iOS / Android 共享原生交互手感。</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -105,13 +142,16 @@ colorSchema: dark
 ---
 
 <div class="mb-4">
-  <span class="pill-cyan mb-2">PART 1 · RESPONSE FORMAT</span>
-  <h2 class="!text-3xl">为什么选择 Markdown + JSX + 轻量 JS？</h2>
+  <span class="bp-kicker mb-1.5">PART 1 · RESPONSE FORMAT</span>
+  <h2 class="!text-3xl m-0">为什么选择 Markdown + JSX + 轻量 JS？</h2>
 </div>
 
-<div class="grid grid-cols-12 gap-5 items-stretch mt-2">
-  <div class="col-span-6">
-    <div class="text-xs font-mono text-slate-400 mb-2">OpenAI 文章代表示例 · Cookie Stand Calculator</div>
+<div class="grid grid-cols-12 gap-6 items-stretch mt-3">
+  <div class="col-span-6 flex flex-col justify-between">
+    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+      <span>OpenAI 代表示例 · Cookie Stand Calculator</span>
+      <span class="text-sky-300">MDX-style DSL</span>
+    </div>
 
 ```jsx
 ## Cookie Stand Calculator
@@ -124,22 +164,25 @@ Total Revenue: ${n * 2}
 </button>
 ```
 
-    <div class="mt-3 text-xs text-slate-400">
-      复用预训练最熟悉的 MDX / React 语义，无需从零教模型学习陌生私有协议。
-    </div>
+  <div class="bp-panel px-3.5 py-2.5 text-xs text-slate-300 mt-3">
+    直接复用模型预训练语料中最熟悉的 <strong>Markdown + React JSX</strong> 心智，无需从零发明陌生的私有字节码协议。
   </div>
-  <div class="col-span-6 flex flex-col gap-3">
-    <div class="glass-card p-4 border-l-4 border-cyan-400">
-      <div class="font-bold text-sm text-white mb-1">① 受限原语取代任意 HTML</div>
-      <p class="text-xs text-slate-300 m-0">模型输出 <code>&lt;Card&gt;</code>、<code>&lt;Grid&gt;</code>、<code>&lt;Slider&gt;</code>、<code>&lt;Table&gt;</code> 等语义原语，而非 <code>&lt;div style="..."&gt;</code>。</p>
-    </div>
-    <div class="glass-card p-4 border-l-4 border-amber-400">
-      <div class="font-bold text-sm text-white mb-1">② 设计系统提供“好默认值”</div>
-      <p class="text-xs text-slate-300 m-0">间距、圆角、暗/亮色与可访问性由宿主系统托管，界面天然保持一致。</p>
-    </div>
-    <div class="glass-card p-4 border-l-4 border-emerald-400">
-      <div class="font-bold text-sm text-white mb-1">③ 把训练预算花在 Judgment 上</div>
-      <p class="text-xs text-slate-300 m-0">模型不必纠结像素与 CSS，专注于“何时出 UI”以及“怎样组织信息最好懂”。</p>
+  </div>
+  <div class="col-span-6 bp-panel p-5 flex flex-col justify-between">
+    <div class="text-xs font-mono text-sky-300 uppercase tracking-wider">Constraint Architecture · 为什么限制自由度反而更强？</div>
+    <div class="space-y-3.5 my-auto">
+      <div class="pl-3.5 border-l-2 border-sky-400">
+        <div class="font-bold text-sm text-white mb-0.5">受限语义原语取代任意 HTML/CSS</div>
+        <p class="text-xs text-slate-300 m-0">模型拼装 <code>&lt;Card&gt;</code>、<code>&lt;Grid&gt;</code>、<code>&lt;Slider&gt;</code>、<code>&lt;Table&gt;</code>，彻底剥离 <code>&lt;div style="..."&gt;</code> 像素噪音。</p>
+      </div>
+      <div class="pl-3.5 border-l-2 border-slate-500">
+        <div class="font-bold text-sm text-white mb-0.5">宿主设计系统托管“好默认值”</div>
+        <p class="text-xs text-slate-300 m-0">间距、圆角、暗/亮色对比度与无障碍属性由平台渲染层统一兜底，杜绝界面风格漂移。</p>
+      </div>
+      <div class="pl-3.5 border-l-2 border-slate-500">
+        <div class="font-bold text-sm text-white mb-0.5">后训练预算聚焦 Judgment 与信息结构</div>
+        <p class="text-xs text-slate-300 m-0">不浪费注意力调 margin，专注“何时该出 UI”与“如何组织数据关系最易理解”。</p>
+      </div>
     </div>
   </div>
 </div>
@@ -150,20 +193,12 @@ Total Revenue: ${n * 2}
 
 ---
 
-<div class="mb-3">
-  <span class="pill-amber mb-2">PART 2 · ARCHITECTURE</span>
-  <h2 class="!text-3xl">一条回答怎样从模型输出变成可交互界面？</h2>
-  <p class="text-sm text-slate-400 mt-1">四阶段端到端执行栈（点击下方卡片交互查看每层职责）</p>
+<div class="mb-2">
+  <span class="bp-kicker mb-1.5">PART 2 · END-TO-END PIPELINE</span>
+  <h2 class="!text-3xl m-0">一条回答怎样从模型输出变成可交互界面？</h2>
 </div>
 
 <PipelineDiagram />
-
-<div class="mt-4 grid grid-cols-4 gap-3 text-center text-[11px] font-mono text-slate-400">
-  <div>流式 token ↓</div>
-  <div>AST/IR → JS + JSON ↓</div>
-  <div>useState 零 LLM 往返 ↓</div>
-  <div>原生组件无 WebView ✓</div>
-</div>
 
 <!--
 整条链路的核心目标是兼顾“聊天流式速度”和“迷你应用交互性”。用户不需要等所有 token 输出完才看到界面，也不用每点一次按钮就再请求一次大模型。
@@ -171,36 +206,32 @@ Total Revenue: ${n * 2}
 
 ---
 
-<div class="mb-4">
-  <span class="pill-amber mb-2">PART 2 · DEEP DIVE ①</span>
-  <h2 class="!text-3xl">服务端流式编译器与渐进渲染</h2>
+<div class="mb-3">
+  <span class="bp-kicker mb-1.5">PART 2 · DEEP DIVE ①</span>
+  <h2 class="!text-3xl m-0">服务端流式编译器与渐进渲染</h2>
 </div>
 
-<div class="grid grid-cols-2 gap-5 mt-3">
-  <div class="glass-card p-5 border-rose-400/25">
-    <div class="pill-rose mb-3">传统痛点 · RAW HTML</div>
-    <ul class="text-sm text-slate-300 space-y-2.5 pl-4">
-      <li>必须等待 <code>&lt;style&gt;</code>、标签与 <code>&lt;script&gt;</code> 全部闭合</li>
-      <li>未闭合片段易触发解析错误或样式闪烁</li>
-      <li>首屏可见早，但<strong>真正可交互</strong>非常晚</li>
-    </ul>
-  </div>
-  <div class="glass-card p-5 border-cyan-400/30">
-    <div class="pill-cyan mb-3">Intelligent UI · 增量编译</div>
-    <ul class="text-sm text-slate-200 space-y-2.5 pl-4">
-      <li>边收 token 边做增量 AST/IR 解析，容忍中间态</li>
-      <li>先行编译已闭合子树为 <strong>JS 程序 + JSON 数据</strong></li>
-      <li>白名单校验节点与参数，阻断非法结构下发</li>
-      <li><strong>回答未结束时，控件已可点击与拖动</strong></li>
-    </ul>
-  </div>
-</div>
+<VisualSchematics variant="stream" />
 
-<div class="mt-5 glass-card px-5 py-3.5 text-xs font-mono text-slate-300 flex items-center justify-between">
-  <span>Model Token Stream</span>
-  <span class="text-cyan-300">──▶ Partial AST/IR</span>
-  <span class="text-amber-300">──▶ Validate & Compile</span>
-  <span class="text-emerald-300">──▶ Progressive UI Patch</span>
+<div class="grid grid-cols-2 gap-5 mt-3.5">
+  <div class="bp-panel p-4 border-rose-400/25">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-mono font-bold text-rose-300">传统阻塞路径 · RAW HTML</span>
+      <span class="bp-badge-no">需等闭合</span>
+    </div>
+    <p class="text-xs text-slate-300 leading-relaxed m-0">
+      完整前端代码往往必须等 <code>&lt;style&gt;</code>、DOM 标签与 <code>&lt;script&gt;</code> 全部闭合后才能安全挂载；生成中途的未闭合片段极易造成布局闪烁或脚本报错。
+    </p>
+  </div>
+  <div class="bp-panel-accent p-4">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-mono font-bold text-sky-300">增量编译网关 · INTELLIGENT UI</span>
+      <span class="bp-badge-ok">流式就绪</span>
+    </div>
+    <p class="text-xs text-slate-200 leading-relaxed m-0">
+      按 token 流容忍中间语法态，将已闭合子树先行编译为 <strong>JS 程序 + 结构化 JSON</strong> 并校验原语白名单；回答尚未生成结束，前半段控件已可点击拖动。
+    </p>
+  </div>
 </div>
 
 <!--
@@ -209,32 +240,31 @@ Total Revenue: ${n * 2}
 
 ---
 
-<div class="mb-4">
-  <span class="pill-amber mb-2">PART 2 · DEEP DIVE ②</span>
-  <h2 class="!text-3xl">客户端沙箱、安全红队与原生渲染</h2>
+<div class="mb-2.5">
+  <span class="bp-kicker mb-1">PART 2 · DEEP DIVE ②</span>
+  <h2 class="!text-[1.75rem] m-0">客户端沙箱、安全红队与平台原生渲染</h2>
 </div>
 
-<div class="grid grid-cols-3 gap-4 mt-4">
-  <div class="glass-card p-5">
-    <div class="text-xs font-mono text-cyan-300 mb-2">LOCAL STATE</div>
-    <div class="text-base font-bold text-white mb-2">零 LLM 往返交互</div>
-    <p class="text-xs text-slate-300 leading-relaxed">
-      点击切换 °C/°F、拖动滑块重算行李清单或点击“Sell a cookie”全部在客户端沙箱即时完成，延迟降至毫秒级。
-    </p>
+<div class="grid grid-cols-12 gap-5 items-center mt-1.5">
+  <div class="col-span-6">
+    <VisualSchematics variant="sandbox" />
   </div>
-  <div class="glass-card p-5 border-rose-400/25">
-    <div class="text-xs font-mono text-rose-300 mb-2">SECURITY & RED TEAM</div>
-    <div class="text-base font-bold text-white mb-2">受限沙箱 + 自动化红队</div>
-    <p class="text-xs text-slate-300 leading-relaxed">
-      隔离运行环境并严格限制可用 API；针对 Prompt Injection 与合成数据外泄（Exfiltration）开展持续自动化红队攻防测试。
-    </p>
-  </div>
-  <div class="glass-card p-5 border-emerald-400/25">
-    <div class="text-xs font-mono text-emerald-300 mb-2">NATIVE RENDERERS</div>
-    <div class="text-base font-bold text-white mb-2">放弃移动端 WebView</div>
-    <p class="text-xs text-slate-300 leading-relaxed">
-      WebView 在聊天列表中启动慢、滚动割裂、偶发崩溃；原生渲染器将抽象原语映射到 Web / iOS / Android 原生组件。
-    </p>
+  <div class="col-span-6 space-y-2">
+    <div class="bp-panel px-3.5 py-2.5">
+      <div class="text-[11px] font-mono text-sky-300 mb-0.5">01 · LOCAL STATE (0ms LLM)</div>
+      <div class="text-sm font-bold text-white mb-0.5">微交互留在端侧即时计算</div>
+      <p class="text-xs text-slate-300 leading-snug m-0">切换 °C/°F、拖动行程滑块或勾选清单全部在沙箱内重算状态，无需二次请求大模型。</p>
+    </div>
+    <div class="bp-panel px-3.5 py-2.5 border-rose-400/25">
+      <div class="text-[11px] font-mono text-rose-300 mb-0.5">02 · DEFENSE IN DEPTH &amp; RED TEAM</div>
+      <div class="text-sm font-bold text-white mb-0.5">最小 API 暴露 + 自动化红队攻防</div>
+      <p class="text-xs text-slate-300 leading-snug m-0">阻断网络与宿主上下文访问，持续用自动化红队模拟 Prompt Injection 与数据外泄攻击。</p>
+    </div>
+    <div class="bp-panel px-3.5 py-2.5 border-emerald-400/25">
+      <div class="text-[11px] font-mono text-emerald-300 mb-0.5">03 · NATIVE RENDERERS OVER WEBVIEW</div>
+      <div class="text-sm font-bold text-white mb-0.5">彻底放弃移动端 WebView</div>
+      <p class="text-xs text-slate-300 leading-snug m-0">消除聊天列表嵌 WebView 的启动卡顿、滚动割裂与崩溃，直接桥接 iOS / Android 原生组件。</p>
+    </div>
   </div>
 </div>
 
@@ -245,27 +275,28 @@ Total Revenue: ${n * 2}
 ---
 
 <div class="mb-4">
-  <span class="pill-amber mb-2">PART 2 · DEEP DIVE ③</span>
-  <h2 class="!text-3xl">工程实战：用 Codex 把 CPU 开销压回个位数</h2>
+  <span class="bp-kicker mb-1.5">PART 2 · DEEP DIVE ③</span>
+  <h2 class="!text-3xl m-0">工程实战：借助 Codex 把服务端 CPU 压回个位数</h2>
 </div>
 
-<div class="grid grid-cols-2 gap-6 items-center mt-5">
-  <div class="glass-card p-6 text-center border-rose-400/35">
-    <div class="text-xs font-mono text-rose-300 uppercase mb-2">早期内部压测</div>
-    <div class="text-6xl font-extrabold font-mono text-rose-400 my-2">&gt;+100%</div>
-    <div class="text-sm text-slate-300">服务端 CPU 使用率直接翻倍</div>
-    <div class="text-[11px] font-mono text-slate-500 mt-3">高并发流式编译与动态程序处理成本</div>
+<div class="grid grid-cols-12 gap-6 items-center mt-3 tabular">
+  <div class="col-span-6">
+    <VisualSchematics variant="cpu" />
   </div>
-  <div class="glass-card p-6 text-center border-emerald-400/35">
-    <div class="text-xs font-mono text-emerald-300 uppercase mb-2">上线最终水平</div>
-    <div class="text-6xl font-extrabold font-mono text-emerald-400 my-2">~低个位数%</div>
-    <div class="text-sm text-slate-200">额外服务端 CPU 增量降至可全量推广</div>
-    <div class="text-[11px] font-mono text-slate-500 mt-3">借助 Codex 剖析并落地数十项优化（数天内）</div>
+  <div class="col-span-6 space-y-4">
+    <div class="bp-panel p-4">
+      <div class="text-xs font-mono text-rose-300 uppercase mb-1">上线前算力拦路虎</div>
+      <p class="text-sm text-slate-200 leading-relaxed m-0">
+        早期内部高并发压测中，流式解析与动态程序编译管道一度让<strong>服务端 CPU 开销翻倍（&gt;+100%）</strong>，直接威胁全量上线可行性。
+      </p>
+    </div>
+    <div class="bp-panel-accent p-4">
+      <div class="text-xs font-mono text-sky-300 uppercase mb-1">AI 工程加速 AI 产品落地</div>
+      <p class="text-sm text-slate-200 leading-relaxed m-0">
+        工程团队借助 <strong>Codex</strong> 定向剖析编译与运行时热路径，在<strong>数天内</strong>快速落地数十项解析、分配与缓存微优化，将额外 CPU 开销压降至<strong>低个位数百分比</strong>。
+      </p>
+    </div>
   </div>
-</div>
-
-<div class="mt-6 glass-card p-4 border-l-4 border-amber-400 text-sm text-slate-200">
-  <strong>工程启示：</strong>新交互范式上线前必遇算力悬崖；用真实负载剖析 + 编程 Agent 批量执行热点微优化，是 AI 团队落地高复杂度基建的典型闭环。
 </div>
 
 <!--
@@ -274,57 +305,22 @@ Total Revenue: ${n * 2}
 
 ---
 
-<div class="mb-4">
-  <span class="pill-emerald mb-2">PART 3 · COMPARISON</span>
-  <h2 class="!text-3xl">为什么不是 Markdown / Raw HTML / 预置卡片？</h2>
-  <p class="text-xs text-slate-400 mt-1">锚定场景：对比东京 vs 旧金山 5 天天气、计算温差、支持 °C/°F 切换与 1–5 天动态行李清单</p>
+<div class="mb-3">
+  <span class="bp-kicker mb-1.5">PART 3 · FOUR-WAY TRADE-OFFS</span>
+  <h2 class="!text-3xl m-0">四维横评：为什么不是 Markdown / HTML / 预置卡片？</h2>
+  <p class="text-xs text-slate-400 mt-1 m-0">统一锚点场景：对比东京 vs 旧金山 5 天天气、计算温差、支持 °C/°F 切换与 1–5 天动态行李清单</p>
 </div>
 
-<div class="mt-3 glass-card overflow-hidden">
+<div class="mt-3 bp-panel overflow-hidden">
   <table class="obs-table">
     <thead>
-      <tr>
-        <th>方案</th>
-        <th>表达力 / 定制对比</th>
-        <th>Token 效率</th>
-        <th>本地交互</th>
-        <th>流式体验</th>
-        <th>移动端原生质感</th>
-      </tr>
+      <tr><th>技术方案</th><th>定制对比表达力</th><th>Token 紧凑度</th><th>端侧本地交互</th><th>流式渐进体验</th><th>移动端原生质感</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td class="font-semibold">Markdown</td>
-        <td class="text-slate-300">中（仅静态文本/表格）</td>
-        <td class="text-emerald-300 font-mono">极高</td>
-        <td class="text-rose-400">✗ 无</td>
-        <td class="text-emerald-300">✓ 原生友好</td>
-        <td class="text-emerald-300">✓ 高</td>
-      </tr>
-      <tr>
-        <td class="font-semibold">预置卡片 JSON</td>
-        <td class="text-rose-300">低（只能堆两张单城卡）</td>
-        <td class="text-emerald-300 font-mono">高</td>
-        <td class="text-amber-300">受限于固定 Schema</td>
-        <td class="text-emerald-300">✓ 友好</td>
-        <td class="text-emerald-300">✓ 极高</td>
-      </tr>
-      <tr>
-        <td class="font-semibold">Raw HTML + CSS + JS</td>
-        <td class="text-emerald-300">极高（几乎任意界面）</td>
-        <td class="text-rose-400 font-mono">低（样板膨胀）</td>
-        <td class="text-emerald-300">✓ 有</td>
-        <td class="text-rose-400">✗ 需等闭合</td>
-        <td class="text-rose-400">✗ WebView 割裂</td>
-      </tr>
-      <tr class="highlight">
-        <td class="text-cyan-300">Intelligent UI (MDX/JSX)</td>
-        <td class="text-emerald-300">高（组合原语定制）</td>
-        <td class="text-cyan-300 font-mono">较高（省 30% vs HTML）</td>
-        <td class="text-emerald-300">✓ 沙箱零往返</td>
-        <td class="text-emerald-300">✓ 增量编译</td>
-        <td class="text-emerald-300">✓ 原生渲染</td>
-      </tr>
+      <tr><td class="font-semibold text-white">Markdown</td><td class="text-slate-300">中（仅静态文本/表格）</td><td class="font-mono text-slate-200">极高（基准最省）</td><td><span class="bp-badge-no">静态无交互</span></td><td><span class="bp-badge-ok">流式友好</span></td><td class="text-slate-200">高（原生文本渲染）</td></tr>
+      <tr><td class="font-semibold text-white">Prebuilt Card JSON</td><td class="text-rose-300">低（只能堆两张单城卡）</td><td class="font-mono text-slate-200">高</td><td class="text-slate-300">锁死在固定 Schema</td><td><span class="bp-badge-ok">结构友好</span></td><td class="text-slate-200">极高（固定原生卡）</td></tr>
+      <tr><td class="font-semibold text-white">Raw HTML + CSS + JS</td><td class="text-slate-200">极高（任意 DOM 布局）</td><td class="font-mono text-rose-300">低（CSS 样板膨胀）</td><td><span class="bp-badge-ok">脚本交互</span></td><td><span class="bp-badge-no">需等闭合</span></td><td class="text-rose-300">低（WebView 割裂）</td></tr>
+      <tr class="highlight"><td class="text-sky-300">Intelligent UI (MDX/JSX)</td><td class="text-white">高（语义原语自由组合）</td><td class="font-mono text-sky-300">较高（比 HTML 省 30.2%）</td><td><span class="bp-badge-ok">沙箱零往返</span></td><td><span class="bp-badge-ok">增量编译</span></td><td class="text-emerald-300">高（映射原生组件）</td></tr>
     </tbody>
   </table>
 </div>
@@ -336,50 +332,41 @@ Total Revenue: ${n * 2}
 ---
 
 <div class="mb-3">
-  <span class="pill-emerald mb-2">PART 3 · CODEX BENCHMARK</span>
-  <h2 class="!text-3xl">本地 Codex CLI 四态真实对比实验</h2>
-  <p class="text-xs font-mono text-slate-400 mt-1">cospan → codex · model=gpt-6.2-sol · effort=high · readonly · 177.5s · Job codex-261221172020-b2ab1e</p>
+  <span class="bp-kicker mb-1.5">PART 3 · CODEX CLI BENCHMARK</span>
+  <h2 class="!text-3xl m-0">本地 Codex CLI 四态真实对比实验</h2>
+  <p class="text-xs font-mono text-slate-400 mt-1 m-0 tabular">cospan → codex · model=gpt-6.2-sol · effort=high · readonly · 177.5s · Job codex-261221172020-b2ab1e</p>
 </div>
 
-<div class="grid grid-cols-12 gap-5 items-center mt-3">
-  <div class="col-span-7 glass-card overflow-hidden">
+<div class="grid grid-cols-12 gap-5 items-stretch mt-3 tabular">
+  <div class="col-span-7 bp-panel overflow-hidden flex flex-col justify-between">
     <table class="obs-table">
       <thead>
-        <tr>
-          <th>格式</th>
-          <th>Chars</th>
-          <th>Lines</th>
-          <th>~Tokens*</th>
-          <th>可交互</th>
-        </tr>
+        <tr><th>实测产出格式</th><th class="!text-right">Chars</th><th class="!text-right">Lines</th><th class="!text-right">~Tokens*</th><th>交互与对比</th></tr>
       </thead>
       <tbody>
-        <tr><td>Markdown</td><td class="font-mono">1,940</td><td class="font-mono">52</td><td class="font-mono">~485</td><td class="text-rose-400">✗</td></tr>
-        <tr><td>Prebuilt Card JSON</td><td class="font-mono">2,407</td><td class="font-mono">106</td><td class="font-mono">~602</td><td class="text-rose-400">✗</td></tr>
-        <tr><td>Raw HTML + CSS + JS</td><td class="font-mono text-rose-300">9,786</td><td class="font-mono">185</td><td class="font-mono text-rose-300">~2,447</td><td class="text-emerald-300">✓</td></tr>
-        <tr class="highlight"><td class="text-cyan-300">Intelligent UI</td><td class="font-mono text-cyan-300">6,827</td><td class="font-mono">191</td><td class="font-mono text-cyan-300">~1,707</td><td class="text-emerald-300">✓</td></tr>
+        <tr><td>Markdown</td><td class="font-mono text-right">1,940</td><td class="font-mono text-right">52</td><td class="font-mono text-right">~485</td><td><span class="bp-badge-no">静态表格</span></td></tr>
+        <tr><td>Prebuilt Card JSON</td><td class="font-mono text-right">2,407</td><td class="font-mono text-right">106</td><td class="font-mono text-right">~602</td><td><span class="bp-badge-no">无温差/清单</span></td></tr>
+        <tr><td>Raw HTML + CSS + JS</td><td class="font-mono text-right text-rose-300">9,786</td><td class="font-mono text-right">185</td><td class="font-mono text-right text-rose-300">~2,447</td><td class="text-xs text-rose-300">WebView / 样式膨胀</td></tr>
+        <tr class="highlight"><td class="text-sky-300">Intelligent UI</td><td class="font-mono text-right text-sky-300">6,827</td><td class="font-mono text-right">191</td><td class="font-mono text-right text-sky-300">~1,707</td><td><span class="bp-badge-ok">完整交互 + 原生</span></td></tr>
       </tbody>
     </table>
+    <div class="px-3.5 py-2 text-[10.5px] font-mono text-slate-400 border-t border-slate-400/12">
+      *approxTokens = Math.ceil(chars / 4) · 原始产物存于 experiments/codex-intelligent-ui/raw/
+    </div>
   </div>
-  <div class="col-span-5 glass-card p-4 space-y-3">
-    <div class="text-xs font-mono text-slate-400 uppercase">体积对比（Chars 相对 Raw HTML）</div>
-    <div>
-      <div class="flex justify-between text-xs mb-1"><span>Markdown</span><span class="font-mono">1,940 (20%)</span></div>
-      <div class="h-2.5 rounded bg-white/10"><div class="h-full bg-slate-400 rounded" style="width:20%"></div></div>
+
+  <div class="col-span-5 flex flex-col justify-between gap-3">
+    <div class="bp-panel-accent p-4">
+      <div class="text-[11px] font-mono text-sky-300 uppercase">Key Empirical Finding</div>
+      <div class="text-3xl font-extrabold font-mono text-white my-1">-30.2%</div>
+      <p class="text-xs text-slate-300 m-0">同等实现 °C/°F 切换、行程滑块与动态勾选清单，比 Raw HTML 节省近三成字符与估算 Token。</p>
     </div>
-    <div>
-      <div class="flex justify-between text-xs mb-1"><span>Card JSON</span><span class="font-mono">2,407 (25%)</span></div>
-      <div class="h-2.5 rounded bg-white/10"><div class="h-full bg-amber-400 rounded" style="width:25%"></div></div>
+    <div class="bp-panel p-4 space-y-2.5 text-xs">
+      <div class="flex items-center gap-2.5 font-mono"><span class="w-24 text-slate-400">Markdown</span><div class="flex-1 h-2 bg-white/10 rounded-full"><div class="h-full bg-slate-400 rounded-full" style="width:20%"></div></div><span class="w-10 text-right">20%</span></div>
+      <div class="flex items-center gap-2.5 font-mono"><span class="w-24 text-slate-400">Card JSON</span><div class="flex-1 h-2 bg-white/10 rounded-full"><div class="h-full bg-slate-300 rounded-full" style="width:25%"></div></div><span class="w-10 text-right">25%</span></div>
+      <div class="flex items-center gap-2.5 font-mono"><span class="w-24 text-sky-300">Intelligent UI</span><div class="flex-1 h-2 bg-white/10 rounded-full"><div class="h-full bg-sky-400 rounded-full" style="width:70%"></div></div><span class="w-10 text-right text-sky-300">70%</span></div>
+      <div class="flex items-center gap-2.5 font-mono"><span class="w-24 text-rose-300">Raw HTML</span><div class="flex-1 h-2 bg-white/10 rounded-full"><div class="h-full bg-rose-400 rounded-full" style="width:100%"></div></div><span class="w-10 text-right text-rose-300">100%</span></div>
     </div>
-    <div>
-      <div class="flex justify-between text-xs mb-1"><span>Intelligent UI</span><span class="font-mono text-cyan-300">6,827 (70%) · -30.2%</span></div>
-      <div class="h-2.5 rounded bg-white/10"><div class="h-full bg-cyan-400 rounded" style="width:70%"></div></div>
-    </div>
-    <div>
-      <div class="flex justify-between text-xs mb-1"><span>Raw HTML</span><span class="font-mono text-rose-300">9,786 (100%)</span></div>
-      <div class="h-2.5 rounded bg-white/10"><div class="h-full bg-rose-400 rounded" style="width:100%"></div></div>
-    </div>
-    <div class="text-[10px] text-slate-500 font-mono">*估算 Token = Math.ceil(chars / 4)，原始文件见 experiments/codex-intelligent-ui/raw/</div>
   </div>
 </div>
 
@@ -389,14 +376,23 @@ Total Revenue: ${n * 2}
 
 ---
 
-<div class="mb-3">
-  <span class="pill-emerald mb-2">PART 3 · SHIKI MAGIC MOVE</span>
-  <h2 class="!text-3xl">实测代码片段对照（按 → 步进平滑形变）</h2>
+<div class="flex items-end justify-between mb-3">
+  <div>
+    <span class="bp-kicker mb-1.5">PART 3 · SHIKI MAGIC MOVE</span>
+    <h2 class="!text-3xl m-0">实测代码片段对照（按 → 键步进平滑形变）</h2>
+  </div>
+  <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400 tabular">
+    <span class="bp-chip">Step 1: Raw CSS 样板</span>
+    <span>→</span>
+    <span class="bp-chip">Step 2: 僵化 JSON</span>
+    <span>→</span>
+    <span class="bp-kicker">Step 3: 语义原语</span>
+  </div>
 </div>
 
 ````md magic-move {lines: true}
 ```html
-<!-- Raw HTML：前 28 行全在手写 CSS 与布局样板（总计 9,786 chars） -->
+<!-- Raw HTML：前 28 行全在手写 CSS 规则与响应式样板（总计 9,786 chars） -->
 <style>
   #weather-compare { font-family: system-ui, sans-serif; max-width: 900px; }
   #weather-compare .summary { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -406,7 +402,7 @@ Total Revenue: ${n * 2}
 </style>
 ```
 ```json
-// Prebuilt Card JSON：只能堆两张独立单城卡（总计 2,407 chars，无温差/清单）
+// Prebuilt Card JSON：只能塞进两张独立单城卡（总计 2,407 chars，无温差计算与清单）
 {
   "cards": [
     { "type": "weather_forecast", "data": { "location": { "city": "Tokyo" }, "forecast": [...] } },
@@ -415,7 +411,7 @@ Total Revenue: ${n * 2}
 }
 ```
 ```jsx
-// Intelligent UI：零 CSS 样板，专注状态与语义原语（总计 6,827 chars，省 30.2%）
+// Intelligent UI：零样式噪音，每一行都留给状态逻辑与受限原语（6,827 chars，省 30.2%）
 const [unit, setUnit] = useState('C');
 const [days, setDays] = useState(5);
 <Slider label="Trip duration" value={days} min={1} max={5} onChange={setDays} />
@@ -429,9 +425,12 @@ Slidev 的 Shiki Magic Move 非常适合展示代码范式迁移。这里真实�
 
 ---
 
-<div class="mb-2">
-  <span class="pill-emerald mb-1">LIVE PLAYGROUND · VUE 3</span>
-  <h2 class="!text-2xl">交互式复现：流式输出 + 本地状态零 LLM 往返</h2>
+<div class="flex items-center justify-between mb-2">
+  <div>
+    <span class="bp-kicker mb-1">LIVE PLAYGROUND · VUE 3 SANDBOX</span>
+    <h2 class="!text-2xl m-0">交互式复现：流式输出回放 + 本地状态零 LLM 往返</h2>
+  </div>
+  <a href="/" class="portal-nav-link">← 对比门户</a>
 </div>
 
 <IntelligentUiPlayground />
@@ -442,34 +441,42 @@ Slidev 的 Shiki Magic Move 非常适合展示代码范式迁移。这里真实�
 
 ---
 
-<div class="h-full flex flex-col justify-center">
-  <span class="pill-cyan mb-3 self-start">SUMMARY & TAKEAWAYS</span>
-  <h2 class="!text-4xl mb-6">三条可直接落地的工程启示</h2>
-
-  <div class="grid grid-cols-3 gap-5 mb-8">
-    <div class="glass-card p-5 border-t-4 border-t-cyan-400">
-      <div class="text-sm font-bold text-white mb-2">01 · 约束即生产力</div>
-      <p class="text-xs text-slate-300 leading-relaxed m-0">
-        受限原语 + 高质量默认设计系统，远比让模型自由发挥 CSS 更省 Token、更稳定、也更容易对齐品牌质感。
-      </p>
-    </div>
-    <div class="glass-card p-5 border-t-4 border-t-amber-400">
-      <div class="text-sm font-bold text-white mb-2">02 · 把微交互留在端侧</div>
-      <p class="text-xs text-slate-300 leading-relaxed m-0">
-        模型负责生成结构与规则，筛选/换算/勾选交给沙箱本地状态；别让每一次点击都再等一轮 LLM 推理。
-      </p>
-    </div>
-    <div class="glass-card p-5 border-t-4 border-t-emerald-400">
-      <div class="text-sm font-bold text-white mb-2">03 · 渐进演进架构</div>
-      <p class="text-xs text-slate-300 leading-relaxed m-0">
-        内部工具可先从 Markdown + MDX 卡片起步；当定制查询爆发且需要移动端原生体验时，再引入流式编译器与沙箱。
-      </p>
-    </div>
+<div class="h-full flex flex-col justify-between py-2">
+  <div>
+    <span class="bp-kicker mb-2">SUMMARY &amp; ENGINEERING TAKEAWAYS</span>
+    <h2 class="!text-4xl m-0">三条可直接落地的工程启示</h2>
   </div>
 
-  <div class="flex items-center justify-between text-sm text-slate-400 border-t border-white/10 pt-5">
-    <div class="font-bold text-white text-xl">Q &amp; A · Thank You!</div>
-    <div class="font-mono text-xs">返回对比门户查看其他 3 套框架（Animotion / React+MDX / Marp）</div>
+  <div class="grid grid-cols-12 gap-5 my-auto">
+    <div class="col-span-5 bp-panel-accent p-6 flex flex-col justify-between">
+      <span class="font-mono text-3xl font-extrabold text-sky-300 tabular">01</span>
+      <div class="mt-4">
+        <div class="text-lg font-bold text-white mb-2">约束即生产力</div>
+        <p class="text-xs text-slate-200 leading-relaxed m-0">
+          给模型一套<strong>受限语义原语 + 高质量默认设计系统</strong>，远比让它自由手写 HTML/CSS 更省 Token（实测省 30.2%）、更稳定，也让后训练专注在何时出 UI 的判断力上。
+        </p>
+      </div>
+    </div>
+    <div class="col-span-7 flex flex-col justify-between gap-4">
+      <div class="bp-panel p-4.5 flex items-start gap-4">
+        <span class="font-mono text-xl font-bold text-sky-300 tabular">02</span>
+        <div>
+          <div class="text-base font-bold text-white mb-1">把微交互下沉到端侧隔离沙箱</div>
+          <p class="text-xs text-slate-300 leading-relaxed m-0">AI 负责生成结构与状态规则，单位换算、滑块筛选与勾选交给端侧即时重算，拒绝每次点击再等一轮模型推理。</p>
+        </div>
+      </div>
+      <div class="bp-panel p-4.5 flex items-start gap-4">
+        <span class="font-mono text-xl font-bold text-sky-300 tabular">03</span>
+        <div>
+          <div class="text-base font-bold text-white mb-1">按复杂度渐进演进技术栈</div>
+          <p class="text-xs text-slate-300 leading-relaxed m-0">内部工具可先从 Markdown + MDX 受限组件卡片起步；当高频定制查询与移动端原生体验成为刚需时，再引入增量编译器与自动化红队沙箱。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between border-t border-slate-400/18 pt-4">
+    <div class="text-xl font-extrabold text-white">Q &amp; A · Thank You</div>
+    <a href="/" class="portal-nav-link">← 返回对比门户体验 Animotion / React+MDX / Marp</a>
   </div>
 </div>
 
