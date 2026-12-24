@@ -1,0 +1,48 @@
+schema_version: 1
+change: visual-aesthetic-polish
+revisions:
+- id: REV-001
+  trigger: 用户本地预览反馈与叙事重构要求（Slidev 封面 leading-20 与 Syne 换行异常、文案去呆板改说人话、补充真实四态渲染对比 PNG、修复 S06 代码溢出与 S09 底部截断、将原 S11 拆分为两页互动演示 S11/S12）
+  classification: scope_change
+  status: verified
+  commit: ff80b2c
+  verified_at: '2026-12-25T00:18:17+08:00'
+  findings:
+  - 'Slidev 封面排版修复：将第 1 页切换为 layout: default，替换宽体 Syne 为 Space Grotesk，高优先级覆盖 @slidev/theme-default 的 leading-20（80px 行高）与 h1 + p 的 opacity-50，标题稳定为 2 行（39.2px / 行高 43.9px = 1.12x）且副标题 opacity: 1。'
+  - '口语化 14 页叙事重构（S01–S14）：同步更新 AGENTS.md（13 页 → 14 页）、content/outline.md、4 套演示与对比门户，清零生硬汇报腔禁用词（0 命中），并将 S02 空块替换为贯穿全场的真实天气提问气泡卡片。'
+  - '新增四态真实渲染对比图：新增 scripts/generate-comparison-assets.mjs 读取未篡改的 experiments/codex-intelligent-ui/results.json（Job codex-261221172020-b2ab1e），产出 compare-quad.png（2400×1380）与 4 张 state-*.png（1520×960），同步至 content/assets/ 与 decks/marp/images/ 并接入全部 4 套演示与门户画廊。'
+  - '溢出与裁切缺陷修复：S04/S06 全部代码行折行至 <= 50 字符/行并补齐 min-w-0 与 overflow 限制（Slidev S06 全部 3 个 magic-move 步骤 0 溢出）；修复 Slidev S08 SVG target <5% 文本重叠与 S05 图注截断；收紧 S09 间距消除底部截断；修复 Slidev S02 +53px 纵向溢出（605px → 552px）。'
+  - '原 S11 拆分为两页直观互动演示：S11（流式难题 ① 状态保持：朴素重建重置 °C vs 稳定组件/Hook ID 保留 °F 并合入新节点）与 S12（流式难题 ② 骨架占位：25% 文本先到 → 55% 锁高 132px 骨架占位 CLS 0 → 100% 平滑替换 → 坏标签 Error Boundary 退回纯文本）；原现场试玩顺延为 S13，总结与 Q&A 顺延为 S14。'
+  affected_artifacts:
+  - AGENTS.md
+  - content/outline.md
+  - scripts/generate-comparison-assets.mjs
+  - content/assets/*
+  - decks/slidev/*
+  - decks/animotion/*
+  - decks/react-mdx/*
+  - decks/marp/*
+  - portal/*
+  verification_required:
+  - tsc --noEmit (portal + react-mdx)
+  - pnpm run verify:all
+  - static craft & banned-phrase audit (44 files <= 500 lines, 14 slides)
+  - 56-slide programmatic bounding-box overflow/clipping audit + live interactive S11/S12/S13 QA
+  verification_summary: portal/react-mdx 类型检查 exit 0；pnpm run verify:all 全量通过（dist/marp/images/compare-quad.png 与 4.3MB OOXML PPTX 均就绪）；44 个源码/幻灯片/样式文件全部 <= 500 行且 0 禁用词、0 Emoji、0 blank+4-space HTML；临时 4189 端口完成 56/56 页包围盒防溢出/防截断检查及 S11/S12/S13 实测交互验收（0 P0/P1、0 JS 控制台错误）。
+  evidence_paths:
+  - reviews/final-review.md
+  - reviews/screenshots/verify-slidev-s01.png
+  - reviews/screenshots/verify-slidev-s05-recheck.png
+  - reviews/screenshots/verify2-portal-desktop.png
+  - reviews/screenshots/verify2-slidev-s02-recheck.png
+  - reviews/screenshots/verify2-slidev-s06.png
+  - reviews/screenshots/verify2-slidev-s09.png
+  - reviews/screenshots/verify2-slidev-s11-after.png
+  - reviews/screenshots/verify2-slidev-s12.png
+  - reviews/screenshots/verify2-slidev-s13.png
+  - reviews/screenshots/verify2-animotion-s11.png
+  - reviews/screenshots/verify2-animotion-s12.png
+  - reviews/screenshots/verify2-react-s11.png
+  - reviews/screenshots/verify2-react-s12.png
+  - reviews/screenshots/verify2-marp-s11.png
+  - reviews/screenshots/verify2-marp-s12.png
