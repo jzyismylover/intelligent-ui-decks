@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
+
   let {
     animate = false,
     animateId,
@@ -8,7 +10,7 @@
     animate?: boolean
     animateId?: string
     class?: string
-    children?: any
+    children?: Snippet
   } = $props()
 </script>
 

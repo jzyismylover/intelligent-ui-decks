@@ -7,6 +7,7 @@ import {
   DownloadIcon,
   StatusPill,
 } from './DeckPreviewThumb'
+import { ComparisonGallery } from './ComparisonGallery'
 
 interface DeckSpec {
   slug: DeckSlug
@@ -96,6 +97,16 @@ const formatOrder: FormatKey[] = [
 const maxChars = Math.max(
   ...formatOrder.map((k) => results.formats[k].metrics.chars)
 )
+const rawHtmlChars = results.formats.raw_html.metrics.chars
+const intelligentUiChars = results.formats.intelligent_ui.metrics.chars
+const savingsPct = (((rawHtmlChars - intelligentUiChars) / rawHtmlChars) * 100).toFixed(1)
+
+const narrativeStages = [
+  { id: '01', slides: 'S03–S04', label: '三条老路的坑' },
+  { id: '02', slides: 'S05–S06', label: '同题四态实测' },
+  { id: '03', slides: 'S07–S10', label: '三层架构' },
+  { id: '04', slides: 'S11–S14', label: '流式边界与试玩' },
+]
 
 export default function App() {
   const [selectedFormat, setSelectedFormat] = useState<FormatKey>('intelligent_ui')
@@ -112,7 +123,7 @@ export default function App() {
               OPENAI ENGINEERING STUDY
             </span>
             <span className="px-3 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-300 tabular whitespace-nowrap">
-              13 SLIDES · 同源大纲
+              14 SLIDES · 同源大纲
             </span>
             <span className="px-3 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-400 tabular whitespace-nowrap">
               JOB {results.meta.jobId}
@@ -132,26 +143,38 @@ export default function App() {
               </span>
             </h1>
             <p className="mt-4 text-zinc-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-              围绕 OpenAI 核心工程拆解（<strong>定义与按需判断</strong> / <strong>流式编译与受限沙箱流水线</strong> / <strong>四态方案取舍</strong>），基于同一份 13 页叙事大纲与本机 <code className="text-sky-300 bg-white/5 px-1.5 py-0.5 rounded">Codex CLI</code> 实测数据，打造四套审美鲜明的演示体系。
+              用一场轻松的技术分享拆开 OpenAI 的 Intelligent UI：从<strong>三条老路的坑</strong>、<strong>同题四态实测</strong>、<strong>三层架构</strong>聊到<strong>流式边界与现场试玩</strong>。四套前端版本共用同一份 14 页大纲和本机 <code className="text-sky-300 bg-white/5 px-1.5 py-0.5 rounded">Codex CLI</code> 实测数据，点开就能对比手感和表现。
             </p>
+            <div className="mt-4 flex flex-wrap gap-2" aria-label="分享目录（S01–S14）">
+              {narrativeStages.map((stage) => (
+                <span
+                  key={stage.id}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111114] border border-white/10 text-[11px] text-zinc-300 whitespace-nowrap"
+                >
+                  <span className="mono text-sky-300 font-semibold tabular">{stage.id}</span>
+                  <span>{stage.label}</span>
+                  <span className="mono text-[10px] text-zinc-500 tabular">{stage.slides}</span>
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Bento KPI Summary */}
           <div className="lg:col-span-4 grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5">
+            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5 min-w-0">
               <div className="mono text-[10px] text-zinc-400 uppercase">Payload 缩减</div>
-              <div className="mono text-xl sm:text-2xl font-bold text-sky-300 tabular mt-1">-30.2%</div>
+              <div className="mono text-lg sm:text-2xl font-bold text-sky-300 tabular mt-1">-{savingsPct}%</div>
               <div className="text-[11px] text-zinc-400 mt-0.5">相对 Raw HTML</div>
             </div>
-            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5">
+            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5 min-w-0">
               <div className="mono text-[10px] text-zinc-400 uppercase">微交互延迟</div>
-              <div className="mono text-xl sm:text-2xl font-bold text-white tabular mt-1">0 LLM</div>
+              <div className="mono text-lg sm:text-2xl font-bold text-white tabular mt-1">0 LLM</div>
               <div className="text-[11px] text-zinc-400 mt-0.5">端侧沙箱重算</div>
             </div>
-            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5">
+            <div className="rounded-xl bg-[#111114] border border-white/10 p-3.5 min-w-0">
               <div className="mono text-[10px] text-zinc-400 uppercase">实测耗时</div>
-              <div className="mono text-xl sm:text-2xl font-bold text-white tabular mt-1">{results.meta.durationSec}s</div>
-              <div className="text-[11px] text-zinc-400 mt-0.5">{results.meta.model}</div>
+              <div className="mono text-lg sm:text-2xl font-bold text-white tabular mt-1">{results.meta.durationSec}s</div>
+              <div className="text-[11px] text-zinc-400 mt-0.5 truncate">{results.meta.model}</div>
             </div>
           </div>
         </div>
@@ -163,11 +186,11 @@ export default function App() {
           <div>
             <div className="mono text-[11px] text-sky-300 uppercase tracking-widest mb-1">01 · Deck Selection Studio</div>
             <h2 id="decks-heading" className="text-xl sm:text-2xl font-bold text-white">
-              四套候选演示舞台（含 16:9 真实视觉缩略）
+              四套演示版本（含 16:9 预览图）
             </h2>
           </div>
           <span className="mono text-xs text-zinc-400">
-            独立构建 · 共享 S01–S13 叙事与中文演讲备注
+            各自独立构建 · 共用 S01–S14 大纲与中文演讲备注
           </span>
         </div>
 
@@ -234,7 +257,10 @@ export default function App() {
         </div>
       </section>
 
-      {/* Section 2: Codex CLI Four-Mode Empirical Benchmark + Raw Snippet Inspector */}
+      {/* Section 2: 4-State Visual Output Comparison Gallery */}
+      <ComparisonGallery />
+
+      {/* Section 3: Codex CLI Four-Mode Empirical Benchmark + Raw Snippet Inspector */}
       <section
         className="mb-12 rounded-2xl bg-[#111114] border border-white/10 p-5 sm:p-7"
         aria-labelledby="benchmark-heading"
@@ -242,7 +268,7 @@ export default function App() {
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
             <div className="mono text-[11px] text-sky-300 uppercase tracking-widest mb-1">
-              02 · Empirical Codex Benchmark
+              03 · Empirical Codex Benchmark
             </div>
             <h2 id="benchmark-heading" className="text-xl sm:text-2xl font-bold text-white">
               本地 Codex CLI 四态真实产出基准与代码样本
@@ -252,7 +278,7 @@ export default function App() {
             </p>
           </div>
           <div className="mono text-[11px] sm:text-xs text-sky-300 bg-sky-400/10 border border-sky-400/30 px-3 sm:px-3.5 py-1.5 rounded-full tabular sm:whitespace-nowrap max-w-full">
-            6,827 vs 9,786 chars（省 30.2% 样板开销）
+            {intelligentUiChars.toLocaleString()} vs {rawHtmlChars.toLocaleString()} chars（省 {savingsPct}% 样板开销）
           </div>
         </div>
 
@@ -344,7 +370,7 @@ export default function App() {
         <div className="mt-6 pt-6 border-t border-white/10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <span className="mono text-xs text-zinc-300 font-medium">
-              真实产物片段抽检（点击切换查看 Codex 原始输出结构）：
+              看一眼真实生成的源码（点标签切换四种格式）：
             </span>
             <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="四态原始代码样本">
               {formatOrder.map((key) => {
@@ -391,18 +417,18 @@ export default function App() {
         </div>
 
         <div className="mono text-[11px] text-zinc-500 mt-4">
-          测试提示词锚点：{results.meta.scenario} · *approxTokens = Math.ceil(chars / 4)
+          测试题：{results.meta.scenario} · *approxTokens = Math.ceil(chars / 4)
         </div>
       </section>
 
       {/* Quick Selection Footer */}
       <footer className="rounded-2xl border border-white/10 bg-[#111114]/80 px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
         <div className="text-zinc-300 leading-relaxed">
-          <strong className="text-white mr-2">选型速查：</strong>
-          代码形变与完备演讲台选 <strong className="text-sky-300">Slidev</strong> · 空间过渡动效选 <strong className="text-zinc-100">Animotion</strong> · 复用业务组件选 <strong className="text-zinc-100">React + MDX</strong> · 交付可编辑文档选 <strong className="text-zinc-100">Marp (.pptx)</strong>
+          <strong className="text-white mr-2">怎么选：</strong>
+          想讲代码形变和双屏备注选 <strong className="text-sky-300">Slidev</strong> · 想要丝滑过渡动效选 <strong className="text-zinc-100">Animotion</strong> · 想直接嵌入 React 业务组件选 <strong className="text-zinc-100">React + MDX</strong> · 要交付可编辑 PPT 选 <strong className="text-zinc-100">Marp (.pptx)</strong>
         </div>
         <div className="mono text-zinc-400 shrink-0">
-          pnpm run verify:all · 全链路构建校验
+          pnpm run verify:all · 一键跑通构建校验
         </div>
       </footer>
     </div>

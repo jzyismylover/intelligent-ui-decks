@@ -83,6 +83,8 @@ pre,
   font-size: 0.75rem;
   line-height: 1.5;
   overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
   border: 1px solid #292524;
 }
 

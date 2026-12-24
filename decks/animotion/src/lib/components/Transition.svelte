@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
+
   let {
     order,
     class: className = '',
@@ -6,7 +8,7 @@
   }: {
     order?: number
     class?: string
-    children?: any
+    children?: Snippet
   } = $props()
 </script>
 

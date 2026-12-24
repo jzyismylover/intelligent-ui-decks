@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import Reveal from 'reveal.js'
 
-  let { children }: { children?: any } = $props()
+  let { children }: { children?: Snippet } = $props()
   let deckEl: HTMLDivElement | undefined
 
   onMount(() => {
-    const deck = new Reveal(deckEl!, {
+    if (!deckEl) return
+    const deck = new Reveal(deckEl, {
       width: 1280,
       height: 720,
       margin: 0.02,
@@ -19,7 +20,7 @@
       transitionSpeed: 'fast',
       backgroundTransition: 'fade',
     })
-    deck.initialize()
+    void deck.initialize().catch(() => undefined)
     return () => {
       try { deck.destroy() } catch {}
     }

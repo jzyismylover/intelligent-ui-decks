@@ -2,7 +2,7 @@
 
 ## Coding Standards
 
-1. **同源内容与真实实验数据**：所有演示文稿（`decks/*`）与对比门户（`portal/`）必须严格对齐 `content/outline.md` 的 13 页叙事结构与 `experiments/codex-intelligent-ui/results.json` 的真实指标，严禁伪造或篡改实验数字。
+1. **同源内容与真实实验数据**：所有演示文稿（`decks/*`）与对比门户（`portal/`）必须严格对齐 `content/outline.md` 的 14 页叙事结构与 `experiments/codex-intelligent-ui/results.json` 的真实指标，严禁伪造或篡改实验数字。
 2. **视觉审美与反模板化（Anti-AI-Slop）**：
    - 严禁在 Web UI、对比表格或门户中使用 Emoji（如 `✅`、`❌`）充当功能状态图标；统一使用语义化矢量 SVG 图标并搭配文字或无障碍标签（不单靠颜色传递状态，符合 WCAG 1.4.1）。
    - 每套演示坚持克制的色彩角色锁定（1 个主导品牌强调色 + 中性灰阶层级 + 仅用于真实好坏对比的语义色），避免同屏无意义的彩虹色块堆砌。

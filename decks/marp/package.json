@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "marp -w -s . --theme themes/editorial.css --html --allow-local-files",
-    "build": "mkdir -p dist && marp slides.md --theme themes/editorial.css --html --allow-local-files -o dist/index.html && CHROME_PATH=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" marp slides.md --theme themes/editorial.css --html --allow-local-files --pptx -o dist/intelligent-ui.pptx"
+    "build": "mkdir -p dist && rm -rf dist/images && cp -R images dist/images && marp slides.md --theme themes/editorial.css --html --allow-local-files -o dist/index.html && CHROME_PATH=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" marp slides.md --theme themes/editorial.css --html --allow-local-files --pptx -o dist/intelligent-ui.pptx"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.1"

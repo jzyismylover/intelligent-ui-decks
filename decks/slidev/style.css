@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
 :root {
   --slidev-theme-primary: #38bdf8;
@@ -19,20 +19,36 @@
   background-size: 100% 100%, 44px 44px, 44px 44px;
   color: var(--obs-text);
   font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
-  padding: 2rem 2.8rem;
+  padding: 1.75rem 2.5rem;
   position: relative;
 }
 
+/* Override @slidev/theme-default/styles/layouts.css cover & heading defaults */
+.slidev-layout.cover h1,
+.slidev-layout.intro h1,
 .slidev-layout h1 {
-  font-family: 'Syne', 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', sans-serif;
-  font-weight: 800;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.12 !important;
   color: #f8fafc;
 }
 
+.slidev-layout h1 + p {
+  opacity: 1 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.slidev-layout p + h2,
+.slidev-layout ul + h2,
+.slidev-layout table + h2 {
+  margin-top: 0 !important;
+}
+
 .slidev-layout h2 {
-  font-weight: 800;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.18;
   color: #f8fafc;
@@ -43,6 +59,11 @@
   font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 }
 
+.slidev-layout pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -50,35 +71,39 @@
 .slidev-code-wrapper,
 .shiki-magic-move-container {
   border: 1px solid rgba(56, 189, 248, 0.22);
-  border-radius: 12px;
+  border-radius: 10px;
   background: #050811 !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .obs-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.81rem;
+  font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
 }
 
 .obs-table th {
   text-align: left;
-  padding: 0.52rem 0.75rem;
+  padding: 0.4rem 0.55rem;
   color: #94a3b8;
   font-weight: 600;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.64rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   border-bottom: 1px solid rgba(148, 163, 184, 0.24);
   background: rgba(15, 23, 42, 0.55);
+  white-space: nowrap;
 }
 
 .obs-table td {
-  padding: 0.52rem 0.75rem;
+  padding: 0.4rem 0.55rem;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
   color: #e2e8f0;
+  vertical-align: middle;
 }
 
 .obs-table tr.highlight td {
@@ -106,6 +131,17 @@
 .portal-nav-link:hover {
   border-color: rgba(56, 189, 248, 0.55);
   color: #e0f2fe;
+}
+
+.obs-skel {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.12) 25%, rgba(56, 189, 248, 0.2) 50%, rgba(148, 163, 184, 0.12) 75%);
+  background-size: 200% 100%;
+  animation: obs-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes obs-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .slidev-layout a:focus-visible,

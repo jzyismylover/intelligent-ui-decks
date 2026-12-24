@@ -2,101 +2,148 @@
 import { ref } from 'vue'
 
 const active = ref(0)
-const stages = [
+
+const modules = [
   {
+    id: 'compiler',
     step: '01',
-    title: 'Model Inference',
-    badge: 'MDX + JSX + useState',
-    metric: 'Token Stream',
-    summary: '模型输出混合文档流，自主决策“说什么”与“何时合成微应用”。',
-    detail: '依托 <Card> / <Grid> / <Slider> / <Table> 受限原语与默认设计系统，后训练预算集中在 Judgment 而非写 CSS。',
+    title: '服务端流式编译器',
+    en: 'Server Streaming Compiler',
+    metric: '低个位数 % CPU',
+    summary: '边收模型吐出的字，边补齐半截 JSX、校验白名单并吐出双产物。',
+    bullets: '容错补全标签 · 输出 UI Tree JSON + 受限 JS · 扫到图片/数据链接提前预取。',
   },
   {
+    id: 'sandbox',
     step: '02',
-    title: 'Server-Side Compiler',
-    badge: 'Incremental AST / IR',
-    metric: 'Low Single-Digit CPU',
-    summary: '服务端边收 token 边增量编译为可执行 JS 程序 + 结构化 JSON。',
-    detail: '无需等待全文闭合即可先行下发合法子树并做原语白名单校验；经 Codex 剖析将早期 >+100% CPU 开销压回低个位数%。',
+    title: '客户端沙箱运行时',
+    en: 'Client Sandbox Runtime',
+    metric: '0 次模型往返',
+    summary: '把代码关在小笼子里跑，自带轻量 Reconciler 管着本地 useState。',
+    bullets: '碰不到 DOM / Cookie / 外网 · 上线前跑自动红队模拟注入、逃逸与外泄。',
   },
   {
+    id: 'native',
     step: '03',
-    title: 'Client Sandbox Runtime',
-    badge: 'Isolated Execution',
-    metric: '0 LLM Round-Trip',
-    summary: '客户端隔离沙箱执行本地状态与回调，筛选/换算毫秒级即时响应。',
-    detail: '剥离网络与宿主敏感上下文访问权限，配合持续自动化红队（Red-teaming）拦截 Prompt Injection 与数据外泄。',
-  },
-  {
-    step: '04',
-    title: 'Platform-Native Renderer',
-    badge: 'Web · iOS · Android',
-    metric: 'Zero WebView',
-    summary: '将抽象 UI 树直接映射至各端原生组件，彻底告别移动端 WebView。',
-    detail: '避免聊天流内嵌网页带来的滚动割裂、内存膨胀与崩溃，保持统一的对话视觉语言与原生手势阻尼。',
+    title: '平台原生渲染器',
+    en: 'Platform-Native Renderer',
+    metric: 'Web · iOS · Android',
+    summary: '同一份 UI Tree 映射 React / SwiftUI / Compose，手机端不用 WebView。',
+    bullets: '暗黑模式与无障碍交给设计系统 · 样式和映射规则支持 OTA 热更新免发版。',
   },
 ]
 </script>
 
 <template>
-  <div class="mt-2">
-    <!-- SVG Signal Track -->
-    <svg viewBox="0 0 880 34" class="w-full h-8 mb-1 select-none" aria-hidden="true">
-      <line x1="110" y1="17" x2="770" y2="17" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-dasharray="4 4" />
-      <line
-        x1="110"
-        y1="17"
-        :x2="110 + active * 220"
-        y2="17"
-        stroke="#38bdf8"
-        stroke-width="2.2"
+  <div class="mt-2 flex flex-col gap-3">
+    <!-- Bidirectional Flow SVG -->
+    <svg viewBox="0 0 880 156" class="w-full h-auto select-none" aria-hidden="true">
+      <rect x="2" y="2" width="876" height="152" rx="12" fill="#060b16" stroke="rgba(148,163,184,0.2)" />
+      <text x="20" y="22" fill="#7dd3fc" style="font-size: 9.5px; font-family: 'JetBrains Mono', monospace">DOWNLINK · STREAMING RENDER PIPELINE (TOKEN -&gt; NATIVE UI)</text>
+
+      <!-- LLM Token Source -->
+      <rect x="18" y="34" width="136" height="60" rx="8" fill="#0c1220" stroke="rgba(148,163,184,0.32)" />
+      <text x="86" y="59" text-anchor="middle" fill="#f8fafc" style="font-size: 11px; font-weight: 700">LLM Token Stream</text>
+      <text x="86" y="77" text-anchor="middle" fill="#94a3b8" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">MDX + JSX + JS</text>
+
+      <!-- Arrow 0->1 -->
+      <path d="M156 64 L196 64" stroke="#38bdf8" stroke-width="2" />
+      <polygon points="200,64 193,60 193,68" fill="#38bdf8" />
+
+      <!-- Module 1 -->
+      <rect
+        x="202"
+        y="34"
+        width="192"
+        height="60"
+        rx="8"
+        :fill="active === 0 ? 'rgba(56,189,248,0.16)' : '#0c1526'"
+        :stroke="active === 0 ? '#38bdf8' : 'rgba(56,189,248,0.35)'"
+        stroke-width="1.6"
       />
-      <g v-for="(s, idx) in stages" :key="s.step">
-        <circle
-          :cx="110 + idx * 220"
-          cy="17"
-          :r="active === idx ? 7 : 4.5"
-          :fill="idx <= active ? '#38bdf8' : '#0f172a'"
-          stroke="#38bdf8"
-          stroke-width="1.6"
-        />
-      </g>
+      <text x="298" y="56" text-anchor="middle" fill="#38bdf8" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">MODULE 01</text>
+      <text x="298" y="73" text-anchor="middle" fill="#f8fafc" style="font-size: 11px; font-weight: 700">服务端流式编译器</text>
+      <text x="298" y="86" text-anchor="middle" fill="#94a3b8" style="font-size: 8.5px; font-family: 'JetBrains Mono', monospace">AST · UI Tree + JS</text>
+
+      <!-- Arrow 1->2 -->
+      <path d="M396 64 L436 64" stroke="#38bdf8" stroke-width="2" />
+      <polygon points="440,64 433,60 433,68" fill="#38bdf8" />
+
+      <!-- Module 2 -->
+      <rect
+        x="442"
+        y="34"
+        width="192"
+        height="60"
+        rx="8"
+        :fill="active === 1 ? 'rgba(56,189,248,0.16)' : '#0c1526'"
+        :stroke="active === 1 ? '#38bdf8' : 'rgba(56,189,248,0.35)'"
+        stroke-width="1.6"
+      />
+      <text x="538" y="56" text-anchor="middle" fill="#38bdf8" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">MODULE 02</text>
+      <text x="538" y="73" text-anchor="middle" fill="#f8fafc" style="font-size: 11px; font-weight: 700">客户端沙箱运行时</text>
+      <text x="538" y="86" text-anchor="middle" fill="#94a3b8" style="font-size: 8.5px; font-family: 'JetBrains Mono', monospace">Reconciler · useState</text>
+
+      <!-- Arrow 2->3 -->
+      <path d="M636 64 L676 64" stroke="#34d399" stroke-width="2" />
+      <polygon points="680,64 673,60 673,68" fill="#34d399" />
+
+      <!-- Module 3 -->
+      <rect
+        x="682"
+        y="34"
+        width="180"
+        height="60"
+        rx="8"
+        :fill="active === 2 ? 'rgba(52,211,153,0.16)' : '#0c1526'"
+        :stroke="active === 2 ? '#34d399' : 'rgba(52,211,153,0.4)'"
+        stroke-width="1.6"
+      />
+      <text x="772" y="56" text-anchor="middle" fill="#6ee7b7" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">MODULE 03</text>
+      <text x="772" y="73" text-anchor="middle" fill="#f8fafc" style="font-size: 11px; font-weight: 700">平台原生渲染器</text>
+      <text x="772" y="86" text-anchor="middle" fill="#a7f3d0" style="font-size: 8.5px; font-family: 'JetBrains Mono', monospace">React / SwiftUI / Compose</text>
+
+      <!-- Uplink Loop (Local Interaction, 0 LLM RTT) -->
+      <path d="M772 96 L772 126 Q772 134 762 134 L548 134 Q538 134 538 126 L538 98" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 3" />
+      <polygon points="538,95 534,102 542,102" fill="#34d399" />
+      <rect x="572" y="122" width="166" height="22" rx="11" fill="#06221b" stroke="rgba(52,211,153,0.55)" />
+      <text x="655" y="136.5" text-anchor="middle" fill="#6ee7b7" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">上行 · setState (0 次往返)</text>
+      <text x="20" y="136" fill="#94a3b8" style="font-size: 9px; font-family: 'JetBrains Mono', monospace">点一下 / 拖一下 -&gt; 沙箱算出差异 -&gt; 原生层局部刷新（毫秒级本地响应）</text>
     </svg>
 
-    <div class="grid grid-cols-4 gap-3">
+    <!-- Interactive Module Cards -->
+    <div class="grid grid-cols-3 gap-3">
       <button
-        v-for="(s, idx) in stages"
-        :key="s.step"
+        v-for="(m, idx) in modules"
+        :key="m.id"
         type="button"
-        class="text-left rounded-xl p-3.5 border transition cursor-pointer"
+        class="text-left rounded-xl p-3 border transition cursor-pointer"
         :class="
           active === idx
-            ? 'bg-sky-500/12 border-sky-400/60 shadow-[0_12px_32px_rgba(2,132,199,0.22)]'
+            ? 'bg-sky-500/12 border-sky-400/60 shadow-[0_10px_28px_rgba(2,132,199,0.2)]'
             : 'bg-[#0c1220]/85 border-slate-400/16 hover:border-slate-300/35'
         "
         @click="active = idx"
       >
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-mono text-sky-300 font-semibold tabular">STAGE {{ s.step }}</span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-300 tabular">{{ s.metric }}</span>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10.5px] font-mono text-sky-300 font-semibold tabular">MODULE {{ m.step }}</span>
+          <span class="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-300 tabular">{{ m.metric }}</span>
         </div>
-        <div class="text-sm font-bold text-white leading-snug">{{ s.title }}</div>
-        <div class="text-[10.5px] font-mono text-slate-400 mt-1">{{ s.badge }}</div>
+        <div class="text-sm font-bold text-white leading-snug">{{ m.title }}</div>
+        <div class="text-[10px] font-mono text-slate-400 mt-0.5">{{ m.en }}</div>
       </button>
     </div>
 
-    <div class="bp-panel-accent mt-3.5 p-4.5 flex items-start justify-between gap-6">
-      <div class="max-w-3xl">
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-300 mb-1.5">
-          <span>Stage {{ stages[active].step }} · {{ stages[active].badge }}</span>
-          <span class="text-slate-500">/</span>
-          <span class="text-slate-300">{{ stages[active].metric }}</span>
+    <div class="bp-panel-accent px-4 py-3 flex items-center justify-between gap-4">
+      <div>
+        <div class="text-[10.5px] font-mono uppercase tracking-wider text-sky-300 mb-0.5">
+          {{ modules[active].title }} · {{ modules[active].metric }}
         </div>
-        <div class="text-base font-bold text-white mb-1">{{ stages[active].summary }}</div>
-        <p class="text-xs text-slate-300 leading-relaxed m-0">{{ stages[active].detail }}</p>
+        <div class="text-sm font-bold text-white">{{ modules[active].summary }}</div>
+        <div class="text-xs text-slate-300 mt-0.5">{{ modules[active].bullets }}</div>
       </div>
-      <div class="text-[11px] font-mono text-slate-400 shrink-0 text-right">
-        点击阶段节点<br />检视架构边界
+      <div class="text-[10.5px] font-mono text-slate-400 shrink-0 text-right">
+        点击模块卡片<br />切换职责详情
       </div>
     </div>
   </div>

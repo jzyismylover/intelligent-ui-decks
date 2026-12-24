@@ -1,9 +1,11 @@
 <script lang="ts">
+  import compareQuadImg from '../../../../../content/assets/compare-quad.png'
+
   let {
     variant,
     label = '',
   }: {
-    variant: 'cover' | 'anatomy' | 'stream' | 'sandbox' | 'cpu' | 'ok' | 'no'
+    variant: 'cover' | 'evolution' | 'synthesis' | 'compareQuad' | 'ok' | 'no'
     label?: string
   } = $props()
 </script>
@@ -34,13 +36,13 @@
     <rect x="24" y="60" width="174" height="102" rx="12" fill="#060813" stroke="rgba(165,180,252,0.22)" />
     <text x="36" y="80" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono, monospace">01 · MODEL OUTPUT</text>
     <text x="36" y="102" fill="#e2e8f0" font-size="10.5" font-family="JetBrains Mono, monospace">const [days, set] = 5;</text>
-    <text x="36" y="120" fill="#c7d2fe" font-size="10.5" font-family="JetBrains Mono, monospace">&lt;Slider value=&#123;days&#125;/&gt;</text>
+    <text x="36" y="120" fill="#c7d2fe" font-size="10.5" font-family="JetBrains Mono, monospace">&lt;Slider value=&#123;days&#125; /&gt;</text>
     <text x="36" y="138" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">&lt;Checklist items /&gt;</text>
 
     <rect x="24" y="184" width="174" height="98" rx="12" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.4)" />
     <text x="36" y="205" fill="#c7d2fe" font-size="9.5" font-family="JetBrains Mono, monospace">02 · COMPILER + SANDBOX</text>
     <text x="36" y="227" fill="#ffffff" font-size="11.5" font-weight="700">Incremental AST Patch</text>
-    <text x="36" y="246" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">0ms Local State Update</text>
+    <text x="36" y="246" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">0 LLM Round-Trips</text>
     <rect x="36" y="259" width="146" height="6" rx="3" fill="rgba(255,255,255,0.12)" />
     <rect x="36" y="259" width="116" height="6" rx="3" fill="#818cf8" />
 
@@ -52,109 +54,99 @@
     <text x="248" y="81" fill="#c7d2fe" font-size="9.5" font-family="JetBrains Mono, monospace">03 · NATIVE WIDGET</text>
     <text x="248" y="103" fill="#ffffff" font-size="13" font-weight="700">Tokyo vs. SF</text>
     <rect x="248" y="114" width="144" height="30" rx="7" fill="rgba(129,140,248,0.16)" stroke="rgba(129,140,248,0.38)" />
-    <text x="258" y="133" fill="#e0e7ff" font-size="10.5" font-family="JetBrains Mono, monospace">Avg +3.3°C · °C / °F</text>
+    <text x="258" y="133" fill="#e0e7ff" font-size="10.5" font-family="JetBrains Mono, monospace">Avg +3.4°C · °C / °F</text>
     <line x1="250" y1="166" x2="388" y2="166" stroke="rgba(255,255,255,0.18)" stroke-width="4" stroke-linecap="round" />
     <line x1="250" y1="166" x2="342" y2="166" stroke="#818cf8" stroke-width="4" stroke-linecap="round" />
     <circle cx="342" cy="166" r="6.5" fill="#ffffff" stroke="#818cf8" stroke-width="2" />
     <rect x="248" y="188" width="144" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" />
-    <text x="260" y="204" fill="#e2e8f0" font-size="10">✓ Foldable Umbrella</text>
+    <circle cx="261" cy="200" r="4.5" fill="none" stroke="#34d399" stroke-width="1.2" />
+    <path d="M259 200 L260.5 201.5 L263 198.5" fill="none" stroke="#34d399" stroke-width="1.2" />
+    <text x="272" y="204" fill="#e2e8f0" font-size="10">Foldable Umbrella</text>
     <rect x="248" y="218" width="144" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" />
-    <text x="260" y="234" fill="#cbd5e1" font-size="10">○ Windproof Jacket</text>
-    <text x="248" y="266" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono, monospace">Web · iOS · Android</text>
+    <circle cx="261" cy="230" r="4.5" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+    <text x="272" y="234" fill="#cbd5e1" font-size="10">Windproof Jacket</text>
+    <text x="248" y="266" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono, monospace">React · SwiftUI · Compose</text>
   </svg>
-{:else if variant === 'anatomy'}
-  <svg viewBox="0 0 480 250" class="w-full h-auto max-h-[255px] select-none" aria-hidden="true">
-    <rect x="6" y="10" width="212" height="230" rx="14" fill="#0d1022" stroke="rgba(165,180,252,0.18)" />
-    <text x="22" y="34" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">PLAIN MARKDOWN REPLY</text>
-    <text x="22" y="56" fill="#e2e8f0" font-size="12" font-weight="700">常规解释保持静态文本</text>
-    <rect x="22" y="72" width="174" height="6" rx="3" fill="rgba(148,163,184,0.3)" />
-    <rect x="22" y="86" width="148" height="6" rx="3" fill="rgba(148,163,184,0.2)" />
-    <rect x="22" y="100" width="162" height="6" rx="3" fill="rgba(148,163,184,0.2)" />
-    <rect x="22" y="126" width="180" height="94" rx="10" fill="#070914" stroke="rgba(165,180,252,0.14)" />
-    <text x="34" y="148" fill="#a5b4fc" font-size="10" font-family="JetBrains Mono, monospace">Judgment Gate:</text>
-    <text x="34" y="168" fill="#cbd5e1" font-size="10.5">无需交互时不强塞卡片，</text>
-    <text x="34" y="186" fill="#cbd5e1" font-size="10.5">守护对话流高信噪比。</text>
+{:else if variant === 'evolution'}
+  <svg viewBox="0 0 1120 176" class="w-full h-auto max-h-[178px] select-none" aria-hidden="true">
+    <rect x="4" y="8" width="248" height="160" rx="14" fill="#0d1022" stroke="rgba(148,163,184,0.28)" />
+    <text x="22" y="34" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">GEN 01 · STATIC TEXT</text>
+    <text x="22" y="60" fill="#ffffff" font-size="16" font-weight="700">Markdown</text>
+    <rect x="22" y="76" width="150" height="6" rx="3" fill="rgba(148,163,184,0.34)" />
+    <rect x="22" y="90" width="196" height="6" rx="3" fill="rgba(148,163,184,0.22)" />
+    <rect x="22" y="104" width="124" height="6" rx="3" fill="rgba(148,163,184,0.22)" />
+    <text x="22" y="138" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">+ Fast stream · Lowest token</text>
+    <text x="22" y="155" fill="#fda4af" font-size="10" font-family="JetBrains Mono, monospace">- Zero local interactivity</text>
 
-    <path d="M224 125 L254 125" stroke="#818cf8" stroke-width="1.8" />
-    <polygon points="256,125 249,121 249,129" fill="#818cf8" />
+    <path d="M258 88 L286 88" stroke="#64748b" stroke-width="2" />
+    <polygon points="289,88 282,84 282,92" fill="#64748b" />
 
-    <rect x="262" y="10" width="212" height="230" rx="14" fill="#12162f" stroke="#818cf8" stroke-width="1.4" />
-    <text x="278" y="34" fill="#c7d2fe" font-size="10" font-family="JetBrains Mono, monospace">BESPOKE MICRO-APP</text>
-    <text x="278" y="56" fill="#ffffff" font-size="12" font-weight="700">复杂任务按需合成微界面</text>
-    <rect x="278" y="72" width="156" height="6" rx="3" fill="rgba(199,210,254,0.35)" />
-    <rect x="278" y="92" width="180" height="128" rx="10" fill="rgba(129,140,248,0.11)" stroke="rgba(129,140,248,0.42)" />
-    <rect x="290" y="106" width="74" height="26" rx="6" fill="#080a18" stroke="rgba(129,140,248,0.35)" />
-    <text x="300" y="123" fill="#ffffff" font-size="10.5" font-family="JetBrains Mono, monospace">TK 18°C</text>
-    <rect x="372" y="106" width="74" height="26" rx="6" fill="#080a18" stroke="rgba(255,255,255,0.18)" />
-    <text x="383" y="123" fill="#cbd5e1" font-size="10.5" font-family="JetBrains Mono, monospace">SF 15°C</text>
-    <line x1="292" y1="152" x2="444" y2="152" stroke="rgba(129,140,248,0.35)" stroke-width="4" stroke-linecap="round" />
-    <circle cx="384" cy="152" r="6" fill="#818cf8" />
-    <rect x="290" y="172" width="156" height="32" rx="7" fill="rgba(129,140,248,0.22)" />
-    <text x="302" y="192" fill="#e0e7ff" font-size="10.5" font-family="JetBrains Mono, monospace">Native Gesture Ready</text>
+    <rect x="294" y="8" width="248" height="160" rx="14" fill="#0d1022" stroke="rgba(148,163,184,0.28)" />
+    <text x="312" y="34" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">GEN 02 · FIXED SCHEMA</text>
+    <text x="312" y="60" fill="#ffffff" font-size="16" font-weight="700">Prebuilt Cards</text>
+    <rect x="312" y="74" width="98" height="44" rx="8" fill="#070914" stroke="rgba(165,180,252,0.22)" />
+    <text x="326" y="100" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">Tokyo Card</text>
+    <rect x="420" y="74" width="98" height="44" rx="8" fill="#070914" stroke="rgba(165,180,252,0.22)" />
+    <text x="438" y="100" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">SF Card</text>
+    <text x="312" y="138" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">+ Native feel · Safe schema</text>
+    <text x="312" y="155" fill="#fda4af" font-size="10" font-family="JetBrains Mono, monospace">- Combinatorial query explosion</text>
+
+    <path d="M548 88 L576 88" stroke="#64748b" stroke-width="2" />
+    <polygon points="579,88 572,84 572,92" fill="#64748b" />
+
+    <rect x="584" y="8" width="248" height="160" rx="14" fill="#0d1022" stroke="rgba(244,63,94,0.38)" />
+    <text x="602" y="34" fill="#fda4af" font-size="10" font-family="JetBrains Mono, monospace">GEN 03 · UNCONSTRAINED</text>
+    <text x="602" y="60" fill="#ffffff" font-size="16" font-weight="700">Raw HTML+CSS+JS</text>
+    <rect x="602" y="74" width="212" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="614" y="94" fill="#1e293b" font-size="10" font-family="JetBrains Mono, monospace">&lt;style&gt;28 lines...&lt;/style&gt;</text>
+    <text x="614" y="109" fill="#475569" font-size="9.5" font-family="JetBrains Mono, monospace">Bright WebView iframe</text>
+    <text x="602" y="138" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">+ Full expressive power</text>
+    <text x="602" y="155" fill="#fda4af" font-size="10" font-family="JetBrains Mono, monospace">- Token bloat · WebView · Risk</text>
+
+    <path d="M838 88 L866 88" stroke="#818cf8" stroke-width="2.4" />
+    <polygon points="869,88 862,83.5 862,92.5" fill="#818cf8" />
+
+    <rect x="874" y="8" width="242" height="160" rx="14" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.6" />
+    <text x="892" y="34" fill="#c7d2fe" font-size="10" font-family="JetBrains Mono, monospace">OPENAI · DEC 2026</text>
+    <text x="892" y="60" fill="#ffffff" font-size="16" font-weight="800">Intelligent UI</text>
+    <rect x="892" y="74" width="206" height="44" rx="8" fill="#12162e" stroke="rgba(129,140,248,0.5)" />
+    <text x="904" y="94" fill="#e0e7ff" font-size="10" font-family="JetBrains Mono, monospace">MD + 受限组件 + useState</text>
+    <text x="904" y="109" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono, monospace">Compiled -&gt; Native Primitives</text>
+    <text x="892" y="138" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">+ Streaming · Native · Safe</text>
+    <text x="892" y="155" fill="#c7d2fe" font-size="10" font-family="JetBrains Mono, monospace">+ -30.2% Tokens vs Raw HTML</text>
   </svg>
-{:else if variant === 'stream'}
-  <svg viewBox="0 0 860 148" class="w-full h-auto max-h-[150px] select-none" aria-hidden="true">
-    <rect x="2" y="2" width="856" height="144" rx="14" fill="#0d1022" stroke="rgba(165,180,252,0.18)" />
-    <text x="24" y="26" fill="#a5b4fc" font-size="10" font-family="JetBrains Mono, monospace">STREAMING COMPILATION TIMELINE · FIRST INTERACTIVE CONTROL LATENCY</text>
-    <text x="24" y="60" fill="#fda4af" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">Raw HTML</text>
-    <rect x="140" y="44" width="510" height="24" rx="6" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.38)" stroke-dasharray="4 3" />
-    <text x="156" y="60" fill="#fecdd3" font-size="10.5" font-family="JetBrains Mono, monospace">Blocked until &lt;/style&gt; &amp; &lt;/script&gt; close (No interaction)</text>
-    <rect x="660" y="44" width="174" height="24" rx="6" fill="rgba(244,63,94,0.28)" stroke="#fb7185" />
-    <text x="676" y="60" fill="#fff1f2" font-size="10.5" font-family="JetBrains Mono, monospace">Late WebView Mount</text>
+{:else if variant === 'synthesis'}
+  <svg viewBox="0 0 1080 96" class="w-full h-auto max-h-[96px] select-none" aria-hidden="true">
+    <rect x="4" y="12" width="224" height="72" rx="12" fill="#0d1022" stroke="rgba(148,163,184,0.28)" />
+    <text x="20" y="38" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">FROM MARKDOWN</text>
+    <text x="20" y="62" fill="#e2e8f0" font-size="13" font-weight="700">流式紧凑度</text>
 
-    <text x="24" y="108" fill="#c7d2fe" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">Intelligent UI</text>
-    <rect x="140" y="92" width="166" height="25" rx="6" fill="rgba(129,140,248,0.22)" stroke="#818cf8" />
-    <text x="154" y="109" fill="#e0e7ff" font-size="10.5" font-family="JetBrains Mono, monospace">Subtree 1 Compiled</text>
-    <rect x="314" y="92" width="172" height="25" rx="6" fill="rgba(129,140,248,0.3)" stroke="#818cf8" />
-    <text x="328" y="109" fill="#ffffff" font-size="10.5" font-family="JetBrains Mono, monospace">Slider Interactive ✓</text>
-    <rect x="494" y="92" width="172" height="25" rx="6" fill="rgba(16,185,129,0.22)" stroke="#34d399" />
-    <text x="508" y="109" fill="#d1fae5" font-size="10.5" font-family="JetBrains Mono, monospace">Checklist Live ✓</text>
-    <rect x="674" y="92" width="160" height="25" rx="6" fill="rgba(16,185,129,0.28)" stroke="#34d399" />
-    <text x="688" y="109" fill="#ecfdf5" font-size="10.5" font-family="JetBrains Mono, monospace">Stream Finalized</text>
+    <text x="254" y="55" fill="#818cf8" font-size="22" font-weight="700" text-anchor="middle">+</text>
+
+    <rect x="280" y="12" width="234" height="72" rx="12" fill="#0d1022" stroke="rgba(148,163,184,0.28)" />
+    <text x="296" y="38" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">FROM PREBUILT CARDS</text>
+    <text x="296" y="62" fill="#e2e8f0" font-size="13" font-weight="700">原生设计系统约束</text>
+
+    <text x="540" y="55" fill="#818cf8" font-size="22" font-weight="700" text-anchor="middle">+</text>
+
+    <rect x="566" y="12" width="224" height="72" rx="12" fill="#0d1022" stroke="rgba(148,163,184,0.28)" />
+    <text x="582" y="38" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">FROM RAW HTML/JS</text>
+    <text x="582" y="62" fill="#e2e8f0" font-size="13" font-weight="700">本地状态交互能力</text>
+
+    <text x="816" y="55" fill="#818cf8" font-size="22" font-weight="700" text-anchor="middle">=</text>
+
+    <rect x="842" y="12" width="234" height="72" rx="12" fill="rgba(129,140,248,0.16)" stroke="#818cf8" stroke-width="1.5" />
+    <text x="858" y="38" fill="#c7d2fe" font-size="9.5" font-family="JetBrains Mono, monospace">INTELLIGENT UI DSL</text>
+    <text x="858" y="62" fill="#ffffff" font-size="12.5" font-weight="800">MD + 受限组件 + useState</text>
   </svg>
-{:else if variant === 'sandbox'}
-  <svg viewBox="0 0 440 250" class="w-full h-auto max-h-[255px] select-none" aria-hidden="true">
-    <rect x="6" y="6" width="428" height="238" rx="16" fill="#0d1022" stroke="rgba(165,180,252,0.22)" />
-    <text x="22" y="28" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">DEFENSE-IN-DEPTH BOUNDARY · HOST ISOLATION</text>
-    <rect x="22" y="42" width="242" height="184" rx="12" fill="rgba(129,140,248,0.07)" stroke="#818cf8" stroke-dasharray="5 3" />
-    <text x="34" y="62" fill="#c7d2fe" font-size="10" font-family="JetBrains Mono, monospace">CLIENT JS SANDBOX</text>
-    <rect x="36" y="74" width="214" height="68" rx="9" fill="#070914" stroke="rgba(165,180,252,0.22)" />
-    <text x="48" y="96" fill="#ffffff" font-size="11.5" font-weight="700">Pure Local State Runtime</text>
-    <text x="48" y="114" fill="#a5b4fc" font-size="10" font-family="JetBrains Mono, monospace">useState · event handlers</text>
-    <text x="48" y="130" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">No network · No host storage</text>
-    <rect x="36" y="152" width="214" height="60" rx="9" fill="rgba(244,63,94,0.1)" stroke="rgba(244,63,94,0.38)" />
-    <text x="48" y="173" fill="#fda4af" font-size="10" font-family="JetBrains Mono, monospace">AUTOMATED RED-TEAMING</text>
-    <text x="48" y="192" fill="#e2e8f0" font-size="10">持续模拟注入与合成数据外泄</text>
-
-    <path d="M264 114 L296 114" stroke="#818cf8" stroke-width="2" />
-    <polygon points="298,114 291,110 291,118" fill="#818cf8" />
-
-    <rect x="302" y="42" width="116" height="184" rx="12" fill="#12162f" stroke="rgba(52,211,153,0.45)" />
-    <text x="314" y="62" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">NATIVE UI</text>
-    <rect x="314" y="76" width="92" height="38" rx="7" fill="rgba(255,255,255,0.06)" />
-    <text x="326" y="99" fill="#ffffff" font-size="11" font-weight="600">Web App</text>
-    <rect x="314" y="124" width="92" height="38" rx="7" fill="rgba(255,255,255,0.06)" />
-    <text x="326" y="147" fill="#ffffff" font-size="11" font-weight="600">iOS Native</text>
-    <rect x="314" y="172" width="92" height="38" rx="7" fill="rgba(255,255,255,0.06)" />
-    <text x="326" y="195" fill="#ffffff" font-size="11" font-weight="600">Android</text>
-  </svg>
-{:else}
-  <svg viewBox="0 0 460 230" class="w-full h-auto max-h-[235px] select-none" aria-hidden="true">
-    <rect x="6" y="6" width="448" height="218" rx="16" fill="#0d1022" stroke="rgba(165,180,252,0.2)" />
-    <text x="24" y="30" fill="#a5b4fc" font-size="10" font-family="JetBrains Mono, monospace">SERVER CPU OVERHEAD · CODEX PROFILING IMPACT</text>
-    <line x1="36" y1="184" x2="424" y2="184" stroke="rgba(165,180,252,0.26)" stroke-width="1.2" />
-    <rect x="64" y="54" width="114" height="130" rx="10" fill="rgba(244,63,94,0.2)" stroke="#fb7185" stroke-width="1.4" />
-    <text x="121" y="90" text-anchor="middle" fill="#fda4af" font-size="24" font-weight="800" font-family="JetBrains Mono, monospace">&gt;+100%</text>
-    <text x="121" y="112" text-anchor="middle" fill="#fecdd3" font-size="10.5">压测算力翻倍</text>
-    <text x="121" y="205" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">Early Load Test</text>
-
-    <path d="M190 96 C232 96, 240 152, 282 158" fill="none" stroke="#818cf8" stroke-width="2.4" />
-    <polygon points="286,158 279,154 279.5,162" fill="#818cf8" />
-    <rect x="194" y="66" width="102" height="22" rx="11" fill="rgba(129,140,248,0.18)" stroke="#818cf8" />
-    <text x="245" y="80.5" text-anchor="middle" fill="#e0e7ff" font-size="9.5" font-family="JetBrains Mono, monospace">Codex 数十项优化</text>
-
-    <rect x="296" y="162" width="114" height="22" rx="6" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="1.4" />
-    <text x="353" y="148" text-anchor="middle" fill="#6ee7b7" font-size="21" font-weight="800" font-family="JetBrains Mono, monospace">低个位数%</text>
-    <text x="353" y="205" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">Global Rollout</text>
-  </svg>
+{:else if variant === 'compareQuad'}
+  <figure class="m-0 rounded-2xl border border-indigo-300/30 bg-[#070914] p-2 shadow-2xl shadow-black/60 overflow-hidden">
+    <div class="w-full h-[458px] flex items-center justify-center rounded-xl bg-[#05060f] overflow-hidden">
+      <img
+        src={compareQuadImg}
+        alt="Four-way rendered comparison: Markdown, Prebuilt Cards, Raw HTML bright WebView iframe, and Intelligent UI native dark micro-app"
+        class="w-full h-full object-contain block"
+      />
+    </div>
+  </figure>
 {/if}

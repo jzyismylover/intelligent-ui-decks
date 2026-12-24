@@ -92,7 +92,7 @@ export function DeckPreviewThumb({ slug }: { slug: DeckSlug }) {
           <line x1="215" y1="115" x2="285" y2="115" stroke="rgba(56,189,248,0.4)" strokeWidth="2" />
           <rect x="215" y="128" width="32" height="10" rx="3" fill="#38bdf8" />
           <rect x="253" y="128" width="30" height="10" rx="3" fill="rgba(148,163,184,0.2)" />
-          <text x="20" y="158" fill="#64748b" fontSize="6.5" fontFamily="monospace">01 / 13 · SHIKI MAGIC MOVE</text>
+          <text x="20" y="158" fill="#64748b" fontSize="6.5" fontFamily="monospace">01 / 14 · SHIKI MAGIC MOVE</text>
         </svg>
       </div>
     )
